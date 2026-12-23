@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en" data-marketing="1">
+<head>
+    <meta charset="UTF-8">
+    <script src="/shared/sites.js" data-site="app"></script>
+    <script src="/js/routes.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Page not found – Strongman AI</title>
+    <link rel="icon" type="image/png" href="/assets/logo.png">
+    <link rel="apple-touch-icon" href="/assets/app-icon-180.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script src="/shared/theme.js"></script>
+    <link rel="stylesheet" href="/css/marketing-nav.css">
+    <link rel="stylesheet" href="/css/about.css">
+    <link rel="stylesheet" href="/css/cookie-consent.css">
+    <style>
+        .not-found-main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 6rem 1.5rem 4rem;
+            min-height: 60vh;
+        }
+        .not-found-code {
+            margin: 0 0 0.5rem;
+            font-size: clamp(3rem, 12vw, 5rem);
+            font-weight: 700;
+            letter-spacing: -0.04em;
+            color: var(--accent);
+        }
+        .not-found-title {
+            margin: 0 0 0.75rem;
+            font-size: clamp(1.35rem, 4vw, 1.75rem);
+            font-weight: 600;
+        }
+        .not-found-lead {
+            margin: 0 0 1.75rem;
+            max-width: 28rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+        .not-found-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.75rem 1.35rem;
+            border-radius: 999px;
+            background: var(--accent);
+            color: #111;
+            font-weight: 600;
+            text-decoration: none;
+            transition: background 0.15s ease;
+        }
+        .not-found-link:hover {
+            background: var(--accent-hover);
+        }
+    </style>
+</head>
+<body>
+    <header class="mkt-nav" id="mkt-nav">
+  <div class="mkt-nav-inner">
+    <a class="mkt-brand" href="https://www.strongmanai.com/">
+      <img class="mkt-brand-logo" src="/assets/logo.png" alt="" width="22" height="22" decoding="async">
+      Strongman AI
+    </a>
+    <div class="mkt-nav-right">
+      <a href="https://blog.strongmanai.com/">Blog</a>
+      <a href="https://www.strongmanai.com/login">Login</a>
+      <a href="https://www.strongmanai.com/#pricing">Pricing</a>
+      <a class="mkt-btn" href="https://www.strongmanai.com/signup">Start free</a>
+    </div>
+    <button type="button" class="mkt-burger" id="mkt-burger" aria-label="Menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+<div class="mkt-panel" id="mkt-panel">
+  <a href="https://blog.strongmanai.com/">Blog</a>
+  <a href="https://www.strongmanai.com/login">Login</a>
+  <a href="https://www.strongmanai.com/#pricing">Pricing</a>
+  <a class="mkt-btn" href="https://www.strongmanai.com/signup">Start free</a>
+</div>
+<main class="not-found-main">
+        <p class="not-found-code" aria-hidden="true">404</p>
+        <h1 class="not-found-title">Page not found</h1>
+        <p class="not-found-lead">That URL doesn’t exist or may have moved.</p>
+        <a href="/" class="not-found-link">Open the app</a>
+    </main>
+    <script src="/shared/marketing-nav.js"></script>
+    <script src="/shared/cookie-consent.js"></script>
+</body>
+</html>

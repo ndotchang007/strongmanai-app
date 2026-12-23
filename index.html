@@ -1,0 +1,1684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <script src="/shared/sites.js" data-site="app"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <meta name="color-scheme" content="dark">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Strongman AI">
+  <meta name="strongman-api-base" content="https://api.strongmanai.com/api/v1">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" type="image/png" href="/assets/app-icon-192.png">
+  <link rel="apple-touch-icon" href="/assets/app-icon-180.png">
+  <title>Strongman AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/pwa-update-banner.css">
+  <link rel="stylesheet" href="/css/app.css">
+  <script src="/shared/api.js"></script>
+  <script src="/shared/auth-guard.js"></script>
+  <script src="/shared/pwa-client.js" defer></script>
+</head>
+<body data-current-page="home">
+  <div class="screen">
+
+    <div class="app-content">
+
+      <!-- ===== Home tab ===== -->
+      <div class="tab-panel" data-panel="home">
+
+        <!-- Root view -->
+        <section class="view" data-view="root" data-title="Home">
+          <div class="compact-header" data-collapse aria-hidden="true">
+            <span class="compact-title">Strongman AI +</span>
+            <button class="compact-avatar" type="button" data-sheet="sheet-profile" data-detent="large" aria-label="Account">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 20.5c1.4-3.6 4.5-5.5 8-5.5s6.6 1.9 8 5.5"/></svg>
+            </button>
+          </div>
+
+          <main class="scroller">
+            <header class="page-header">
+              <h1 class="page-title">Strongman AI +</h1>
+              <button class="profile-btn" type="button" data-sheet="sheet-profile" data-detent="large" aria-label="Account">
+                <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><circle cx="12" cy="7.6" r="4.1"/><path d="M3.6 21c1.2-4.2 4.6-6.6 8.4-6.6s7.2 2.4 8.4 6.6"/></svg>
+              </button>
+            </header>
+
+            <div class="stack">
+
+              <!-- Welcome -->
+              <section class="card welcome">
+                <h2 class="card-title">Welcome to Strongman AI</h2>
+                <p class="card-sub">Answer six quick questions and we’ll build your first week</p>
+                <div class="actions">
+                  <button class="text-btn" type="button" data-welcome="skip">Skip</button>
+                  <button class="pill pill--accent" type="button" data-welcome="start">
+                    Get Started
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 5.5 19.5 12 13 18.5"/></svg>
+                  </button>
+                </div>
+              </section>
+
+              <!-- Today: Workout + Recovery -->
+              <div class="today-row">
+                <section class="workout-card">
+                  <h2 class="card-title"><svg class="skip-done" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span id="today-title">1. Workout</span></h2>
+                  <p class="card-sub" id="today-sub"></p>
+                  <div class="actions">
+                    <button class="text-btn" type="button" data-sheet="sheet-skip" data-detent="large">Skip</button>
+                    <button class="text-btn undo-skip" type="button" data-action="undo-skip">Undo skip</button>
+                    <button class="pill pill--dark" type="button" data-action="open-workout">
+                      Let’s go
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 5.5 19.5 12 13 18.5"/></svg>
+                    </button>
+                  </div>
+                </section>
+                <div class="workout-step">
+                  <span class="index"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>1.</span>
+                  <span>Workout</span>
+                </div>
+                <div class="recovery-step">
+                  <span class="index">2.</span>
+                  <span>Recovery</span>
+                </div>
+                <section class="workout-card recovery-card">
+                  <h2 class="card-title" id="recovery-title">2. Recovery</h2>
+                  <p class="card-sub" id="recovery-sub"></p>
+                  <div class="actions">
+                    <button class="pill pill--dark" type="button" data-push="recovery-article">
+                      View plan
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 5.5 19.5 12 13 18.5"/></svg>
+                    </button>
+                  </div>
+                </section>
+              </div>
+
+              <!-- Adjust -->
+              <section class="card adjust" id="adjust-card">
+                <h2 class="card-title"><span class="index">3.</span> Adjust: Train legs more often</h2>
+                <p class="card-sub" id="adjust-sub"></p>
+                <div class="actions">
+                  <button class="text-btn" type="button" data-adjust="article" id="adjust-alt">Learn More</button>
+                  <button class="pill pill--accent" type="button" data-adjust="report">
+                    <span id="adjust-cta">See Recommended</span>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 5.5 19.5 12 13 18.5"/></svg>
+                  </button>
+                </div>
+              </section>
+
+              <!-- Article -->
+              <section class="card article">
+                <h2 class="card-title">Learn progressive overload</h2>
+                <p class="card-sub">The true factor driving growth</p>
+                <img class="article-img" src="/assets/article-progressive-overload.jpg" alt="Strongman AI dashboard on an iPhone" draggable="false">
+                <button class="block-btn" type="button" data-push="article">
+                  View Article
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 5.5 19.5 12 13 18.5"/></svg>
+                </button>
+                <button class="block-btn block-btn--dim" type="button" data-push="library">Browse All Articles</button>
+              </section>
+
+              <!-- Footer actions -->
+              <div class="footer-btns">
+                <button class="block-btn block-btn--dim" type="button" data-action="top">Go Back to Top</button>
+                <button class="block-btn block-btn--dim" type="button" data-tab-link="training">Update Settings</button>
+              </div>
+
+            </div>
+          </main>
+        </section>
+
+        <!-- Pushed view: article library -->
+        <section class="view view--detail" data-view="library" data-title="Library" hidden inert>
+          <header class="nav-bar">
+            <div class="nav-bar-bg" data-collapse></div>
+            <button class="back-btn" type="button" data-action="back">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5 8 12l7 7"/></svg>
+              <span class="back-label">Home</span>
+            </button>
+            <span class="nav-title" data-collapse>Library</span>
+          </header>
+
+          <main class="scroller">
+            <header class="detail-header">
+              <h1 class="detail-title">Library</h1>
+              <p class="detail-kicker">The science behind your plan · 5 short reads</p>
+            </header>
+
+            <button class="card lib-feature lib-press" type="button" data-push="article" data-cat="training">
+              <div class="art-glow art-cover" aria-hidden="true">
+                <span class="detail-tag">Start here</span>
+                <div class="art" data-art="stairs"></div>
+              </div>
+              <div class="lib-feature-text">
+                <span class="lib-tag"><b class="index">01</b> · Training</span>
+                <h2 class="card-title">Learn progressive overload</h2>
+                <p class="card-sub">The true factor driving growth, and the rule your plan follows every week.</p>
+                <div class="actions">
+                  <span class="lib-meta">4 min read</span>
+                  <span class="pill pill--accent">
+                    Read
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 5.5 19.5 12 13 18.5"/></svg>
+                  </span>
+                </div>
+              </div>
+            </button>
+
+            <div class="seg lib-seg" role="radiogroup" aria-label="Topic">
+              <button type="button" role="radio" data-lib-cat="all" aria-checked="true">All</button>
+              <button type="button" role="radio" data-lib-cat="training" aria-checked="false">Training</button>
+              <button type="button" role="radio" data-lib-cat="body" aria-checked="false">Body</button>
+              <button type="button" role="radio" data-lib-cat="recovery" aria-checked="false">Recovery</button>
+            </div>
+
+            <div class="lib-list">
+              <button class="card lib-row lib-press" type="button" data-push="art-growth" data-cat="body">
+                <div class="art-glow lib-thumb" aria-hidden="true"><div class="art" data-art="fibers"></div></div>
+                <span class="lib-text">
+                  <span class="lib-kicker"><b>02</b> Body · 5 min</span>
+                  <span class="lib-title">How muscle actually grows</span>
+                  <span class="lib-sub">Tension, repair, and why soreness isn’t the goal</span>
+                </span>
+                <svg class="lib-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 5.5 19.5 12 13 18.5"/></svg>
+              </button>
+              <button class="card lib-row lib-press" type="button" data-push="art-tissue" data-cat="body">
+                <div class="art-glow lib-thumb" aria-hidden="true"><div class="art" data-art="tissue"></div></div>
+                <span class="lib-text">
+                  <span class="lib-kicker"><b>03</b> Body · 4 min</span>
+                  <span class="lib-title">Muscle vs. tendon</span>
+                  <span class="lib-sub">What’s doing the work, and what needs patience</span>
+                </span>
+                <svg class="lib-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 5.5 19.5 12 13 18.5"/></svg>
+              </button>
+              <button class="card lib-row lib-press" type="button" data-push="art-rest" data-cat="recovery">
+                <div class="art-glow lib-thumb" aria-hidden="true"><div class="art" data-art="moon"></div></div>
+                <span class="lib-text">
+                  <span class="lib-kicker"><b>04</b> Recovery · 4 min</span>
+                  <span class="lib-title">Rest is where you grow</span>
+                  <span class="lib-sub">Sleep, rest days, and when to back off</span>
+                </span>
+                <svg class="lib-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 5.5 19.5 12 13 18.5"/></svg>
+              </button>
+              <button class="card lib-row lib-press" type="button" data-push="art-effort" data-cat="training">
+                <div class="art-glow lib-thumb" aria-hidden="true"><div class="art" data-art="effort"></div></div>
+                <span class="lib-text">
+                  <span class="lib-kicker"><b>05</b> Training · 3 min</span>
+                  <span class="lib-title">How hard is hard enough?</span>
+                  <span class="lib-sub">Effort, RPE, and reps left in the tank</span>
+                </span>
+                <svg class="lib-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 5.5 19.5 12 13 18.5"/></svg>
+              </button>
+            </div>
+            <p class="lib-foot">General education, not medical advice. If something hurts in a sharp or lasting way, talk to a professional.</p>
+          </main>
+        </section>
+
+        <!-- Pushed view: article · progressive overload -->
+        <section class="view view--detail art-view" data-view="article" data-title="Overload" hidden inert>
+          <header class="nav-bar">
+            <div class="nav-bar-bg" data-collapse></div>
+            <button class="back-btn" type="button" data-action="back">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5 8 12l7 7"/></svg>
+              <span class="back-label">Home</span>
+            </button>
+            <span class="nav-title" data-collapse>Progressive overload</span>
+            <div class="read-progress" data-collapse><span></span></div>
+          </header>
+
+          <main class="scroller">
+            <header class="detail-header">
+              <p class="art-eyebrow"><b>01</b> Training</p>
+              <h1 class="detail-title">Learn progressive overload</h1>
+              <p class="detail-kicker">The true factor driving growth · 4 min read</p>
+            </header>
+            <div class="art-glow art-cover" aria-hidden="true">
+              <span class="detail-tag">Overload</span>
+              <div class="art" data-art="stairs"></div>
+            </div>
+            <p class="art-lede">Your body only changes when it has a reason to. Progressive overload is the habit of giving it one, a little at a time.</p>
+
+            <section class="card art-tldr reveal">
+              <span class="lib-tag">The short version</span>
+              <ul>
+                <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Do slightly more than last time: a rep, a set, or a few pounds.</li>
+                <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Add reps first. Add weight once every set hits the top of your range.</li>
+                <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Small, steady jumps beat big ones you can’t keep up.</li>
+              </ul>
+            </section>
+
+            <div class="detail-body">
+              <h3>Why routine stops working</h3>
+              <p>Muscle is expensive for your body to build and keep. It only adds more when the work you do is <b>harder than what it’s used to</b>. Lift the same weight for the same reps every week and you’ll feel great for a month, then stall.</p>
+            </div>
+
+            <section class="card fig reveal">
+              <div class="fig-head">
+                <div>
+                  <h4 class="fig-title">Same weight vs. a little more</h4>
+                  <p class="fig-sub">Strength over 12 weeks</p>
+                </div>
+              </div>
+              <div class="fig-chart" data-fig="overload"></div>
+              <div class="fig-legend"><span><i class="is-light"></i>Add a little each week</span><span><i></i>Same every week</span></div>
+            </section>
+
+            <div class="detail-body">
+              <h3>Four ways to add more</h3>
+              <p>“More” doesn’t have to mean more weight. Any of these counts, as long as your form stays clean.</p>
+            </div>
+            <div class="metric-grid detail-plan reveal">
+              <div class="card metric"><p class="metric-label">Reps</p><p class="metric-value">+1</p><span class="metric-sub">Same weight, one more rep</span></div>
+              <div class="card metric"><p class="metric-label">Weight</p><p class="metric-value">+5<small>lb</small></p><span class="metric-sub">Once you own the top of your range</span></div>
+              <div class="card metric"><p class="metric-label">Sets</p><p class="metric-value">+1</p><span class="metric-sub">Per muscle, every few weeks</span></div>
+              <div class="card metric"><p class="metric-label">Control</p><p class="metric-value">3<small>s down</small></p><span class="metric-sub">Slower, steadier lowering</span></div>
+            </div>
+
+            <div class="detail-body">
+              <h3>Double progression, step by step</h3>
+              <p>This is the rule your plan follows. Pick a rep range, say 8 to 12. <b>Climb the reps first.</b> When every set reaches the top, add weight and start back near the bottom. Step through six weeks of bench press:</p>
+            </div>
+
+            <section class="card fig po-sim reveal" id="po-sim">
+              <div class="fig-head">
+                <div>
+                  <h4 class="fig-title">Bench press</h4>
+                  <p class="fig-sub">3 sets · 8–12 reps</p>
+                </div>
+                <span class="lib-meta" id="po-week">Week 1</span>
+              </div>
+              <div class="po-load"><span id="po-weight">100</span><small>lb</small><em>+5 lb</em></div>
+              <div class="po-sets" id="po-sets"></div>
+              <div class="po-range"><span>8 ─ 12 target</span></div>
+              <p class="po-status" id="po-status"></p>
+              <div class="po-ctrl">
+                <button class="round-btn" type="button" data-po="-1" aria-label="Previous week">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5 8 12l7 7"/></svg>
+                </button>
+                <div class="po-weeks" id="po-weeks"></div>
+                <button class="round-btn" type="button" data-po="1" aria-label="Next week">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg>
+                </button>
+              </div>
+            </section>
+
+            <div class="detail-body">
+              <h3>How Strongman AI uses it</h3>
+              <p>Every set you log feeds the next workout. Hit the top of your range on every set and the weight goes up. Fall short of the bottom two sessions in a row and it drops about 10% so you can build back. Otherwise, it holds the weight and asks for one more rep.</p>
+              <p>Recovery matters as much as the push. Overload only works when you show up to the next session ready to beat the last one.</p>
+            </div>
+
+            <section class="art-quote reveal">
+              <span class="lib-tag">Try this today</span>
+              <p>Beat last week by one rep.</p>
+              <span>On your first exercise, match last week’s weight and squeeze out one more rep on any set. That’s progress.</span>
+            </section>
+
+            <button class="card art-next lib-press" type="button" data-push="art-growth">
+              <div class="art-glow lib-thumb" aria-hidden="true"><div class="art" data-art="fibers"></div></div>
+              <span class="lib-text">
+                <span class="lib-kicker">Up next · 5 min</span>
+                <span class="lib-title">How muscle actually grows</span>
+              </span>
+              <svg class="lib-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 5.5 19.5 12 13 18.5"/></svg>
+            </button>
+          </main>
+        </section>
+
+        <!-- Pushed view: article · muscle growth -->
+        <section class="view view--detail art-view" data-view="art-growth" data-title="Growth" hidden inert>
+          <header class="nav-bar">
+            <div class="nav-bar-bg" data-collapse></div>
+            <button class="back-btn" type="button" data-action="back">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5 8 12l7 7"/></svg>
+              <span class="back-label">Library</span>
+            </button>
+            <span class="nav-title" data-collapse>Muscle growth</span>
+            <div class="read-progress" data-collapse><span></span></div>
+          </header>
+
+          <main class="scroller">
+            <header class="detail-header">
+              <p class="art-eyebrow"><b>02</b> Body</p>
+              <h1 class="detail-title">How muscle actually grows</h1>
+              <p class="detail-kicker">Tension, repair, and why soreness isn’t the goal · 5 min read</p>
+            </header>
+            <div class="art-glow art-cover" aria-hidden="true">
+              <span class="detail-tag">Hypertrophy</span>
+              <div class="art" data-art="fibers"></div>
+            </div>
+            <p class="art-lede">The workout is just the signal. The growth happens later, while you eat and sleep.</p>
+
+            <section class="card art-tldr reveal">
+              <span class="lib-tag">The short version</span>
+              <ul>
+                <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Hard sets close to failure are the main growth signal.</li>
+                <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>About 10–20 hard sets per muscle per week is the sweet spot.</li>
+                <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Protein and sleep turn that signal into actual muscle.</li>
+              </ul>
+            </section>
+
+            <div class="detail-body">
+              <h3>What actually gets bigger</h3>
+              <p>A muscle is a bundle of long fibers. Training doesn’t really add new fibers. It makes the ones you have <b>thicker</b>, packing in more of the proteins that pull. Same fibers, more muscle.</p>
+            </div>
+
+            <section class="card fig reveal">
+              <div class="fig-head">
+                <div>
+                  <h4 class="fig-title">A muscle, cut across</h4>
+                  <p class="fig-sub">Same fibers, each one thicker</p>
+                </div>
+              </div>
+              <div class="fig-chart" data-fig="fibers"></div>
+            </section>
+
+            <div class="detail-body">
+              <h3>The three signals</h3>
+              <p>Researchers point to three things that tell a muscle to grow. They aren’t equal.</p>
+            </div>
+
+            <section class="card fig reveal">
+              <div class="fig-head">
+                <div>
+                  <h4 class="fig-title">What drives growth</h4>
+                  <p class="fig-sub">Relative importance</p>
+                </div>
+              </div>
+              <div class="dot-bars">
+                <div class="dot-bar-row">
+                  <div class="dot-bar-label">Mechanical tension<span>Heavy, hard sets</span></div>
+                  <div class="dot-bar is-focus"><i style="--fill: 100"></i></div>
+                </div>
+                <div class="dot-bar-row">
+                  <div class="dot-bar-label">Metabolic stress<span>The pump</span></div>
+                  <div class="dot-bar"><i style="--fill: 45"></i></div>
+                </div>
+                <div class="dot-bar-row">
+                  <div class="dot-bar-label">Muscle damage<span>Soreness</span></div>
+                  <div class="dot-bar"><i style="--fill: 20"></i></div>
+                </div>
+              </div>
+              <p class="fig-cap">Tension does most of the work. Soreness is a side effect, not proof you trained well.</p>
+            </section>
+
+            <section class="hero-stat art-figure-stat reveal">
+              <div class="hero-stat-head">
+                <h3 class="hero-stat-title">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>
+                  Growth window
+                </h3>
+              </div>
+              <div class="dot-num">48</div>
+              <p class="hero-stat-caption">hours · muscle-building stays switched on</p>
+              <svg class="hero-curve" id="growth-curve" aria-hidden="true"></svg>
+            </section>
+
+            <div class="detail-body">
+              <p>After a hard session, your muscles build protein faster than usual for up to two days. It peaks within the first day and tapers off. That’s why training each muscle <b>about twice a week</b> works so well: you restart the window just as it closes.</p>
+              <h3>How much is enough</h3>
+              <p>Count <b>hard sets</b>, the ones that end within a few reps of failure. Warm-ups don’t count.</p>
+            </div>
+
+            <section class="card fig reveal">
+              <div class="fig-head">
+                <div>
+                  <h4 class="fig-title">Hard sets per muscle, per week</h4>
+                  <p class="fig-sub">Each dot is one set</p>
+                </div>
+              </div>
+              <div class="fig-chart" data-fig="volume"></div>
+              <p class="fig-cap">Start near 10. Add sets only when you’ve stopped progressing and you’re recovering well.</p>
+            </section>
+
+            <div class="detail-body">
+              <h3>Feed the repair</h3>
+              <p>Training breaks things down; food and sleep build them back. Two numbers matter most:</p>
+            </div>
+            <div class="metric-grid detail-plan reveal">
+              <div class="card metric"><p class="metric-label">Protein</p><p class="metric-value">0.7<small>g / lb</small></p><span class="metric-sub">Of body weight, every day</span></div>
+              <div class="card metric"><p class="metric-label">Sleep</p><p class="metric-value">7–9<small>h</small></p><span class="metric-sub">Most repair happens overnight</span></div>
+            </div>
+
+            <div class="detail-body">
+              <h3>Be patient</h3>
+              <p>Strength shows up in weeks. Visible size usually takes <b>two to three months</b> of steady training. The scale and mirror lag behind your logbook, so trust the numbers going up.</p>
+            </div>
+
+            <button class="card art-next lib-press" type="button" data-push="art-tissue">
+              <div class="art-glow lib-thumb" aria-hidden="true"><div class="art" data-art="tissue"></div></div>
+              <span class="lib-text">
+                <span class="lib-kicker">Up next · 4 min</span>
+                <span class="lib-title">Muscle vs. tendon</span>
+              </span>
+              <svg class="lib-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 5.5 19.5 12 13 18.5"/></svg>
+            </button>
+          </main>
+        </section>
+
+        <!-- Pushed view: article · muscle vs tendon -->
+        <section class="view view--detail art-view" data-view="art-tissue" data-title="Tendons" hidden inert>
+          <header class="nav-bar">
+            <div class="nav-bar-bg" data-collapse></div>
+            <button class="back-btn" type="button" data-action="back">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5 8 12l7 7"/></svg>
+              <span class="back-label">Library</span>
+            </button>
+            <span class="nav-title" data-collapse>Muscle vs. tendon</span>
+            <div class="read-progress" data-collapse><span></span></div>
+          </header>
+
+          <main class="scroller">
+            <header class="detail-header">
+              <p class="art-eyebrow"><b>03</b> Body</p>
+              <h1 class="detail-title">Muscle vs. tendon</h1>
+              <p class="detail-kicker">What’s doing the work, and what needs patience · 4 min read</p>
+            </header>
+            <div class="art-glow art-cover" aria-hidden="true">
+              <span class="detail-tag">Anatomy</span>
+              <div class="art" data-art="tissue"></div>
+            </div>
+            <p class="art-lede">Muscles make the force. Tendons carry it to your bones. They train together, but they don’t adapt at the same speed.</p>
+
+            <section class="card fig reveal">
+              <div class="fig-head">
+                <div>
+                  <h4 class="fig-title">Inside your upper arm</h4>
+                  <p class="fig-sub">Tap a part to see what it does</p>
+                </div>
+              </div>
+              <div class="fig-chart tissue-svg" data-fig="arm"></div>
+              <div class="seg" role="radiogroup" aria-label="Part">
+                <button type="button" role="radio" data-tissue="muscle" aria-checked="true">Muscle</button>
+                <button type="button" role="radio" data-tissue="tendon" aria-checked="false">Tendon</button>
+                <button type="button" role="radio" data-tissue="bone" aria-checked="false">Bone</button>
+              </div>
+              <div class="tissue-desc" id="tissue-desc"></div>
+            </section>
+
+            <div class="detail-body">
+              <h3>Side by side</h3>
+              <p>A tendon is a rope of tough collagen at each end of a muscle. It doesn’t contract. Its job is to <b>hold on and pass force along</b>, like a cable.</p>
+            </div>
+
+            <section class="card fig reveal">
+              <div class="cmp">
+                <div class="cmp-row cmp-head"><span></span><span>Muscle</span><span>Tendon</span></div>
+                <div class="cmp-row"><span>Job</span><span>Pulls and makes force</span><span>Passes force to bone</span></div>
+                <div class="cmp-row"><span>Made of</span><span>Fibers that contract</span><span>Collagen cords</span></div>
+                <div class="cmp-row"><span>Blood flow</span><span>Rich</span><span>Low</span></div>
+                <div class="cmp-row"><span>Adapts in</span><span>Weeks</span><span>Months</span></div>
+                <div class="cmp-row"><span>When sore</span><span>Dull, spread out</span><span>Sharp, one spot</span></div>
+              </div>
+            </section>
+
+            <div class="detail-body">
+              <h3>Where you’ll feel them</h3>
+              <p>These are the tendons lifters notice most. Most sit right next to a joint.</p>
+            </div>
+
+            <section class="card fig reveal">
+              <div class="body-map">
+                <div data-fig="body"></div>
+                <div id="tendon-list">
+                  <button class="tendon-row" type="button" data-tendon="0" aria-pressed="true"><span class="n">1</span><span>Rotator cuff<small>Steadies the shoulder</small></span></button>
+                  <button class="tendon-row" type="button" data-tendon="1" aria-pressed="false"><span class="n">2</span><span>Biceps tendon<small>Front of the shoulder</small></span></button>
+                  <button class="tendon-row" type="button" data-tendon="2" aria-pressed="false"><span class="n">3</span><span>Elbow tendons<small>Where “tennis elbow” lives</small></span></button>
+                  <button class="tendon-row" type="button" data-tendon="3" aria-pressed="false"><span class="n">4</span><span>Patellar tendon<small>Kneecap to shin</small></span></button>
+                  <button class="tendon-row" type="button" data-tendon="4" aria-pressed="false"><span class="n">5</span><span>Achilles tendon<small>Calf to heel, the strongest</small></span></button>
+                </div>
+              </div>
+            </section>
+
+            <div class="detail-body">
+              <h3>Why tendons need patience</h3>
+              <p>Muscle has a big blood supply and rebuilds fast. Tendons have far less, so they remodel slowly. Early on, your muscles get strong <b>before your tendons catch up</b>. That gap is when sudden jumps in weight cause trouble.</p>
+            </div>
+
+            <section class="card fig reveal">
+              <div class="fig-head">
+                <div>
+                  <h4 class="fig-title">Time to adapt</h4>
+                  <p class="fig-sub">Roughly, from steady training</p>
+                </div>
+              </div>
+              <div class="dot-bars">
+                <div class="dot-bar-row">
+                  <div class="dot-bar-label">Muscle strength<span>Weeks</span></div>
+                  <div class="dot-bar"><i style="--fill: 28"></i></div>
+                </div>
+                <div class="dot-bar-row">
+                  <div class="dot-bar-label">Tendon stiffness<span>Months</span></div>
+                  <div class="dot-bar is-focus"><i style="--fill: 92"></i></div>
+                </div>
+              </div>
+              <p class="fig-cap">This is why your plan adds weight in small steps, even when a lift feels easy.</p>
+            </section>
+
+            <div class="detail-body">
+              <h3>Sore muscle or cranky tendon?</h3>
+            </div>
+            <div class="vs reveal">
+              <div class="card">
+                <h4><i></i>Muscle</h4>
+                <ul>
+                  <li>Dull ache across the belly of the muscle</li>
+                  <li>Peaks a day or two after training</li>
+                  <li>Eases as you warm up</li>
+                </ul>
+              </div>
+              <div class="card is-accent">
+                <h4><i></i>Tendon</h4>
+                <ul>
+                  <li>Sharp, in one spot near a joint</li>
+                  <li>First reps hurt the most</li>
+                  <li>Hangs around for weeks</li>
+                </ul>
+              </div>
+            </div>
+            <div class="detail-body">
+              <p>Tendon pain usually means the load jumped too fast. Drop the weight, slow the reps, and keep moving pain-free. If it lasts more than a couple of weeks, see a physio.</p>
+            </div>
+
+            <button class="card art-next lib-press" type="button" data-push="art-rest">
+              <div class="art-glow lib-thumb" aria-hidden="true"><div class="art" data-art="moon"></div></div>
+              <span class="lib-text">
+                <span class="lib-kicker">Up next · 4 min</span>
+                <span class="lib-title">Rest is where you grow</span>
+              </span>
+              <svg class="lib-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 5.5 19.5 12 13 18.5"/></svg>
+            </button>
+          </main>
+        </section>
+
+        <!-- Pushed view: article · rest and recovery -->
+        <section class="view view--detail art-view" data-view="art-rest" data-title="Rest" hidden inert>
+          <header class="nav-bar">
+            <div class="nav-bar-bg" data-collapse></div>
+            <button class="back-btn" type="button" data-action="back">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5 8 12l7 7"/></svg>
+              <span class="back-label">Library</span>
+            </button>
+            <span class="nav-title" data-collapse>Rest and recovery</span>
+            <div class="read-progress" data-collapse><span></span></div>
+          </header>
+
+          <main class="scroller">
+            <header class="detail-header">
+              <p class="art-eyebrow"><b>04</b> Recovery</p>
+              <h1 class="detail-title">Rest is where you grow</h1>
+              <p class="detail-kicker">Sleep, rest days, and when to back off · 4 min read</p>
+            </header>
+            <div class="art-glow art-cover" aria-hidden="true">
+              <span class="detail-tag">Recovery</span>
+              <div class="art" data-art="moon"></div>
+            </div>
+            <p class="art-lede">Training makes you tired. Recovery makes you stronger. Skip it and you’re just collecting fatigue.</p>
+
+            <section class="card fig reveal">
+              <div class="fig-head">
+                <div>
+                  <h4 class="fig-title">After a hard session</h4>
+                  <p class="fig-sub">For the muscles you trained</p>
+                </div>
+              </div>
+              <div class="tl">
+                <div class="tl-item"><span class="tl-node"></span><div><p class="tl-time">Right after</p><p class="tl-text">Weaker than when you started. Fuel is low and the muscle is tired.</p></div></div>
+                <div class="tl-item"><span class="tl-node"></span><div><p class="tl-time">Day 1</p><p class="tl-text">Repair is in full swing. Protein and sleep matter most here.</p></div></div>
+                <div class="tl-item"><span class="tl-node"></span><div><p class="tl-time">Day 2</p><p class="tl-text">Soreness peaks, if you get any. Light movement helps.</p></div></div>
+                <div class="tl-item is-focus"><span class="tl-node"></span><div><p class="tl-time">Day 2–3 · Ready again</p><p class="tl-text">Recovered and a little stronger. Time to train that muscle again.</p></div></div>
+              </div>
+            </section>
+
+            <div class="detail-body">
+              <h3>Sleep is the multiplier</h3>
+              <p>Most of your repair happens overnight. Short sleep makes weights feel heavier, slows recovery, and makes it harder to hold on to muscle. See how much a night changes things:</p>
+            </div>
+
+            <section class="card fig reveal">
+              <div class="fig-head">
+                <div>
+                  <h4 class="fig-title">Ready to train</h4>
+                  <p class="fig-sub">After a night of…</p>
+                </div>
+              </div>
+              <div class="sleep-ring">
+                <svg viewBox="0 0 168 168" aria-hidden="true">
+                  <circle class="track" cx="84" cy="84" r="70"/>
+                  <circle class="fill" id="sleep-fill" cx="84" cy="84" r="70"/>
+                </svg>
+                <div class="sleep-ring-label"><b id="sleep-pct">85%</b><span>ready</span></div>
+              </div>
+              <p class="sleep-note" id="sleep-note"></p>
+              <div class="seg" role="radiogroup" aria-label="Hours of sleep">
+                <button type="button" role="radio" data-sleep="5" aria-checked="false">5 h</button>
+                <button type="button" role="radio" data-sleep="6" aria-checked="false">6 h</button>
+                <button type="button" role="radio" data-sleep="7" aria-checked="true">7 h</button>
+                <button type="button" role="radio" data-sleep="8" aria-checked="false">8 h+</button>
+              </div>
+              <p class="fig-cap">An illustration, not a measurement. Everyone’s a little different.</p>
+            </section>
+
+            <div class="detail-body">
+              <h3>Rest days are part of the plan</h3>
+              <p>A rest day isn’t a day off from progress. It’s when the last workout pays off. Here’s your week from your training settings:</p>
+            </div>
+
+            <section class="card fig reveal">
+              <div class="fig-head">
+                <div>
+                  <h4 class="fig-title">Your week</h4>
+                  <p class="fig-sub" id="art-week-sub"></p>
+                </div>
+              </div>
+              <div class="art-days" id="art-days"></div>
+              <p class="art-days-note" id="art-days-note"></p>
+              <button class="art-link" type="button" data-tab-link="training">
+                Change training days
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 5.5 19.5 12 13 18.5"/></svg>
+              </button>
+            </section>
+
+            <div class="detail-body">
+              <h3>Back off every few weeks</h3>
+              <p>Fatigue builds slowly, even when you sleep well. Every 4 to 8 weeks, take a <b>deload</b>: a lighter week with about half the sets. You’ll usually come back stronger than you left.</p>
+            </div>
+
+            <section class="card fig reveal">
+              <div class="fig-head">
+                <div>
+                  <h4 class="fig-title">A deload in action</h4>
+                  <p class="fig-sub">Weekly hard sets</p>
+                </div>
+              </div>
+              <div class="fig-chart" data-fig="deload"></div>
+            </section>
+
+            <div class="detail-body">
+              <h3>Signs you need more rest</h3>
+              <p>If two or more of these sound familiar, take an extra rest day or a deload week.</p>
+            </div>
+            <div class="group art-group reveal">
+              <div class="row"><span class="row-num">1</span><span class="row-label">Lifts going backward<span class="row-sub">Two sessions in a row</span></span></div>
+              <div class="row"><span class="row-num">2</span><span class="row-label">Still sore after 3 days<span class="row-sub">Or sore before you’ve started</span></span></div>
+              <div class="row"><span class="row-num">3</span><span class="row-label">Sleeping worse than usual<span class="row-sub">Wired at night, flat in the day</span></span></div>
+              <div class="row"><span class="row-num">4</span><span class="row-label">Resting heart rate is up<span class="row-sub">Check it in Apple Health</span></span></div>
+              <div class="row"><span class="row-num">5</span><span class="row-label">Dreading the gym<span class="row-sub">Motivation counts as data</span></span></div>
+            </div>
+
+            <section class="art-quote reveal">
+              <span class="lib-tag">Tonight</span>
+              <p>Lights out 30 minutes earlier.</p>
+              <span>The easiest recovery win there is. Screens away, cool dark room, same time every night.</span>
+            </section>
+
+            <button class="card art-next lib-press" type="button" data-push="art-effort">
+              <div class="art-glow lib-thumb" aria-hidden="true"><div class="art" data-art="effort"></div></div>
+              <span class="lib-text">
+                <span class="lib-kicker">Up next · 3 min</span>
+                <span class="lib-title">How hard is hard enough?</span>
+              </span>
+              <svg class="lib-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 5.5 19.5 12 13 18.5"/></svg>
+            </button>
+          </main>
+        </section>
+
+        <!-- Pushed view: article · effort and RPE -->
+        <section class="view view--detail art-view" data-view="art-effort" data-title="Effort" hidden inert>
+          <header class="nav-bar">
+            <div class="nav-bar-bg" data-collapse></div>
+            <button class="back-btn" type="button" data-action="back">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5 8 12l7 7"/></svg>
+              <span class="back-label">Library</span>
+            </button>
+            <span class="nav-title" data-collapse>Effort and RPE</span>
+            <div class="read-progress" data-collapse><span></span></div>
+          </header>
+
+          <main class="scroller">
+            <header class="detail-header">
+              <p class="art-eyebrow"><b>05</b> Training</p>
+              <h1 class="detail-title">How hard is hard enough?</h1>
+              <p class="detail-kicker">Effort, RPE, and reps left in the tank · 3 min read</p>
+            </header>
+            <div class="art-glow art-cover" aria-hidden="true">
+              <span class="detail-tag">Effort</span>
+              <div class="art" data-art="effort"></div>
+            </div>
+            <p class="art-lede">A set only builds muscle if it’s hard. But it doesn’t need to be all-out. The trick is knowing where you are.</p>
+
+            <div class="detail-body">
+              <h3>Rate it out of 10</h3>
+              <p><b>RPE</b> (rate of perceived exertion) is a simple 1–10 score for how hard a set felt. The easiest way to pick a number: ask how many more reps you could have done. Tap a number:</p>
+            </div>
+
+            <section class="card fig reveal">
+              <div class="fig-head">
+                <div>
+                  <h4 class="fig-title">How did that set feel?</h4>
+                  <p class="fig-sub">RPE scale</p>
+                </div>
+              </div>
+              <div class="rpe-scale" id="rpe-scale"><span class="rpe-zone">Sweet spot</span></div>
+              <div class="rpe-read">
+                <b id="rpe-num">8</b>
+                <div><b id="rpe-name"></b><span id="rpe-rir"></span></div>
+              </div>
+            </section>
+
+            <div class="detail-body">
+              <h3>Leave one to three in the tank</h3>
+              <p>Most of the growth from a set comes from its last few reps. Stopping at <b>RPE 7 to 9</b> gets nearly all of that benefit, with much less fatigue than grinding to failure every time.</p>
+            </div>
+            <div class="metric-grid detail-plan reveal">
+              <div class="card metric"><p class="metric-label">Warm-up</p><p class="metric-value">5–6</p><span class="metric-sub">Easy, just getting ready</span></div>
+              <div class="card metric"><p class="metric-label">Working sets</p><p class="metric-value">7–9</p><span class="metric-sub">1–3 reps left</span></div>
+              <div class="card metric"><p class="metric-label">Last set</p><p class="metric-value">9</p><span class="metric-sub">Push it on safe lifts</span></div>
+              <div class="card metric"><p class="metric-label">All-out</p><p class="metric-value">10</p><span class="metric-sub">Rarely, never on heavy barbell lifts</span></div>
+            </div>
+
+            <div class="detail-body">
+              <h3>How Strongman AI uses it</h3>
+              <p>Log how hard each set felt and your plan uses it to pick next time’s weight. If a set was easier than planned, it nudges up. If it was a grind, it holds steady. Your target range lives in your training settings.</p>
+            </div>
+            <button class="art-link" type="button" data-tab-link="training" style="margin-left: 8px;">
+              Change your ideal intensity
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 5.5 19.5 12 13 18.5"/></svg>
+            </button>
+
+            <div class="art-end">
+              <button class="block-btn block-btn--dim" type="button" data-action="library">Back to Library</button>
+            </div>
+          </main>
+        </section>
+
+        <!-- Pushed view: recovery article (placeholder copy) -->
+        <section class="view view--detail" data-view="recovery-article" hidden inert>
+          <header class="nav-bar">
+            <div class="nav-bar-bg" data-collapse></div>
+            <button class="back-btn" type="button" data-action="back">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5 8 12l7 7"/></svg>
+              Home
+            </button>
+            <span class="nav-title" data-collapse>Recovery</span>
+          </header>
+
+          <main class="scroller">
+            <header class="detail-header">
+              <h1 class="detail-title" id="rec-title">Recover from today’s session</h1>
+              <p class="detail-kicker" id="rec-kicker">Your recovery plan · 3 min read</p>
+            </header>
+            <div class="detail-hero" aria-hidden="true">
+              <span class="detail-tag">Recovery</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+            </div>
+            <h2 class="detail-section">Tonight’s plan</h2>
+            <div class="metric-grid detail-plan" id="rec-plan"></div>
+            <div class="detail-body">
+              <p>Training is the signal; recovery is where the growth actually happens. The hours after a hard session decide how ready you’ll be to beat it next time.</p>
+              <h3>Cool down while you’re warm</h3>
+              <p id="rec-stretch">Spend ten easy minutes stretching the muscles you just trained. Slow, steady holds of 30 seconds bring your heart rate down and help you move better tomorrow.</p>
+              <h3>Feed the repair</h3>
+              <p>Protein is the raw material your muscles rebuild with. Spread it across the day, and get a solid serving within a couple of hours of training.</p>
+              <h3>Sleep is the multiplier</h3>
+              <p>Most of your repair happens overnight. Keep a regular bedtime, a cool dark room, and screens away for the last half hour.</p>
+              <h3>What’s next</h3>
+              <p id="rec-next">We’ll keep an eye on how you feel. If you’re still sore next session, Strongman AI will hold your loads steady instead of pushing you into a bad week.</p>
+            </div>
+          </main>
+        </section>
+
+        <!-- Adjust: specialized report -->
+        <section class="view view--detail" data-view="adjust-report" data-title="Report" hidden inert>
+          <header class="nav-bar nav-bar--bar">
+            <div class="nav-bar-bg" data-collapse></div>
+            <button class="icon-btn icon-btn--back" type="button" data-action="back" aria-label="Back">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H5M11 5.5 4.5 12 11 18.5"/></svg>
+            </button>
+            <span class="nav-title">Leg Balance</span>
+            <button class="icon-btn icon-btn--avatar" type="button" data-sheet="sheet-profile" data-detent="large" aria-label="Account">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 20.5c1.4-3.6 4.5-5.5 8-5.5s6.6 1.9 8 5.5"/></svg>
+            </button>
+          </header>
+          <main class="scroller" data-collapse-from="0">
+            <div class="report-hero">
+              <section class="hero-stat">
+                <div class="hero-stat-head">
+                  <h2 class="hero-stat-title">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M5 20h14M6 8h12M6 8l-3 6a3 3 0 0 0 6 0L6 8ZM18 8l-3 6a3 3 0 0 0 6 0l-3-6Z"/></svg>
+                    Leg gap
+                  </h2>
+                </div>
+                <div class="dot-num" id="adjust-gap">0</div>
+                <p class="hero-stat-caption">leg sets behind upper body · last 30 days</p>
+                <svg class="hero-curve" id="adjust-curve" aria-hidden="true"></svg>
+              </section>
+            </div>
+
+            <section class="report-section">
+              <h2 class="section-title">Where the gap is</h2>
+              <section class="card stat-card">
+                <p class="adj-kicker">Sets, last 30 days</p>
+                <div class="balance" id="adjust-split"></div>
+              </section>
+              <div class="line-list adj-muscles" id="adjust-muscles"></div>
+              <p class="report-note"><span id="adjust-worst"></span> Lagging hamstrings are the ones most linked to knee and lower-back strain.</p>
+            </section>
+
+            <section class="report-section">
+              <h2 class="section-title">Your plan</h2>
+              <div class="line-list" id="adjust-plan"></div>
+              <p class="report-note" id="adjust-plan-note"></p>
+            </section>
+
+            <section class="report-section">
+              <h2 class="section-title">Your week</h2>
+              <div class="adj-week" id="adjust-week"></div>
+            </section>
+
+            <section class="report-section">
+              <h2 class="section-title">What to expect</h2>
+              <div class="metric-grid adj-expect">
+                <div class="card metric"><p class="metric-label">Leg sets</p><p class="metric-value" id="adjust-legs"></p><span class="metric-sub" id="adjust-legs-sub"></span></div>
+                <div class="card metric"><p class="metric-label">Time added</p><p class="metric-value"><span id="adjust-time">40</span><small>min</small></p><span class="metric-sub" id="adjust-time-sub">One extra session</span></div>
+                <div class="card metric"><p class="metric-label">Balanced in</p><p class="metric-value" id="adjust-weeks"></p><span class="metric-sub">If you stick to it</span></div>
+                <div class="card metric"><p class="metric-label">Upper body</p><p class="metric-value" id="adjust-upper"></p><span class="metric-sub">Unchanged</span></div>
+              </div>
+            </section>
+
+            <div class="footer-btns adj-actions">
+              <button class="block-btn" type="button" id="adjust-apply" data-adjust="apply">Add to My Plan</button>
+              <button class="text-btn adj-why" type="button" data-adjust="article">Why this matters</button>
+            </div>
+            <p class="report-note adj-source" id="adjust-source"></p>
+          </main>
+        </section>
+
+        <!-- Adjust: associated article -->
+        <section class="view view--detail" data-view="imbalance-article" hidden inert>
+          <header class="nav-bar">
+            <div class="nav-bar-bg" data-collapse></div>
+            <button class="back-btn" type="button" data-action="back">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5 8 12l7 7"/></svg>
+              <span class="back-label">Home</span>
+            </button>
+            <span class="nav-title" data-collapse>Muscle Imbalance</span>
+          </header>
+
+          <main class="scroller">
+            <header class="detail-header">
+              <h1 class="detail-title">Skipping legs? Here’s what it does to your body</h1>
+              <p class="detail-kicker">Muscle imbalance · 4 min read</p>
+            </header>
+            <div class="detail-hero" aria-hidden="true">
+              <span class="detail-tag">Training</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M5 20h14M6 8h12M6 8l-3 6a3 3 0 0 0 6 0L6 8ZM18 8l-3 6a3 3 0 0 0 6 0l-3-6Z"/><circle cx="12" cy="4" r="1"/></svg>
+            </div>
+            <div class="detail-body">
+              <p>A muscle imbalance happens when one group gets trained much more than the muscles that work against it or alongside it. Upper body versus legs is the most common one, because chest and arms are fun to train and legs are hard.</p>
+              <h3>Why it matters</h3>
+              <p>Your body moves as one chain. When your hamstrings and glutes lag behind your quads and upper body, other muscles pick up the slack. Over time that shows up as tight hips, a lower back that does too much on deadlifts, and knees that take more stress than they should.</p>
+              <h3>It caps your strength, too</h3>
+              <p>Squats, deadlifts, carries and even a heavy overhead press all start from the ground. A strong upper body sitting on weaker legs hits a ceiling sooner, because the base can’t transfer the force.</p>
+              <h3>How much is too much?</h3>
+              <p>You don’t need perfect symmetry. A useful rule is to keep weekly working sets for each major area within about 20% of each other.<span id="article-gap"></span></p>
+            </div>
+            <section class="card adj-callout">
+              <p class="adj-kicker">Your numbers</p>
+              <div class="balance" id="article-split"></div>
+              <button class="pill pill--accent" type="button" data-adjust="report">See Your Plan <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 5.5 19.5 12 13 18.5"/></svg></button>
+            </section>
+            <div class="detail-body">
+              <h3>How to fix it</h3>
+              <p>Add leg work gradually instead of all at once: one extra session or a few extra sets each week. Put legs first in the workout while you’re fresh, and give hamstrings their own exercise, like a Romanian deadlift or leg curl, instead of hoping squats cover them.</p>
+              <h3>What Strongman AI does</h3>
+              <p>Once you add the plan, your recommended workouts shift to close the gap and we keep checking your weekly sets. When your legs catch up, this card disappears from Home.</p>
+            </div>
+          </main>
+        </section>
+      </div>
+
+      <!-- ===== Training tab: workout settings ===== -->
+      <div class="tab-panel" data-panel="training" hidden>
+        <section class="view" data-view="training-root">
+          <div class="compact-header" data-collapse aria-hidden="true">
+            <span class="compact-title">Your Training +</span>
+            <button class="compact-avatar" type="button" data-sheet="sheet-profile" data-detent="large" aria-label="Account">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 20.5c1.4-3.6 4.5-5.5 8-5.5s6.6 1.9 8 5.5"/></svg>
+            </button>
+          </div>
+
+          <main class="scroller">
+            <header class="page-header">
+              <h1 class="page-title">Your Training +</h1>
+              <button class="profile-btn" type="button" data-sheet="sheet-profile" data-detent="large" aria-label="Account">
+                <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><circle cx="12" cy="7.6" r="4.1"/><path d="M3.6 21c1.2-4.2 4.6-6.6 8.4-6.6s7.2 2.4 8.4 6.6"/></svg>
+              </button>
+            </header>
+
+            <div class="stack">
+              <section class="hero-stat">
+                <div class="hero-stat-head">
+                  <h3 class="hero-stat-title">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>
+                    Weekly target
+                  </h3>
+                </div>
+                <div class="dot-num" id="train-target">4</div>
+                <p class="hero-stat-caption" id="train-caption"></p>
+                <svg class="hero-curve" id="train-curve" aria-hidden="true"></svg>
+              </section>
+
+              <div class="train-section">
+                <p class="group-label">Schedule</p>
+                <div class="group">
+                  <button class="row" type="button" data-choose="split">
+                    <span class="row-label">Split</span><span class="row-value" data-pref-value="split"></span><svg class="row-chevron" width="10" height="16" viewBox="0 0 10 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 2 6 6-6 6"/></svg>
+                  </button><div class="row row--stack" data-show-if="!flexible">
+                    <span class="row-head"><span class="row-label">Training days</span><span class="row-value" data-pref-value="days"></span></span>
+                    <div class="days" role="group" aria-label="Training days"><button type="button" data-day="0" aria-label="Monday">M</button><button type="button" data-day="1" aria-label="Tuesday">T</button><button type="button" data-day="2" aria-label="Wednesday">W</button><button type="button" data-day="3" aria-label="Thursday">T</button><button type="button" data-day="4" aria-label="Friday">F</button><button type="button" data-day="5" aria-label="Saturday">S</button><button type="button" data-day="6" aria-label="Sunday">S</button></div>
+                  </div><div class="row row--stack">
+                    <span class="row-head"><span class="row-label">Session length</span><span class="row-value" data-pref-value="length"></span></span>
+                    <div class="seg" role="radiogroup" data-seg-group="length"><button type="button" role="radio" data-seg="length" data-val="30">30m</button><button type="button" role="radio" data-seg="length" data-val="45">45m</button><button type="button" role="radio" data-seg="length" data-val="60">60m</button><button type="button" role="radio" data-seg="length" data-val="90">90m</button></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="train-section">
+                <p class="group-label">Training style</p>
+                <div class="group">
+                  <button class="row" type="button" data-choose="style">
+                    <span class="row-label">Style</span><span class="row-value" data-pref-value="style"></span><svg class="row-chevron" width="10" height="16" viewBox="0 0 10 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 2 6 6-6 6"/></svg>
+                  </button><div class="row row--stack">
+                    <span class="row-head"><span class="row-label">Rep range</span><span class="row-value" data-pref-value="reps"></span></span>
+                    <div class="reps" data-range>
+                      <div class="reps-track"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+                        <span class="reps-thumb" data-thumb="lo" role="slider" tabindex="0" aria-label="Lowest reps" aria-valuemin="1" aria-valuemax="30"></span>
+                        <span class="reps-thumb" data-thumb="hi" role="slider" tabindex="0" aria-label="Highest reps" aria-valuemin="1" aria-valuemax="30"></span>
+                      </div>
+                      <div class="reps-zones"><span>Strength</span><span>Size</span><span>Endurance</span></div>
+                    </div>
+                  </div><div class="row row--stack">
+                    <span class="row-head"><span class="row-label">Working sets per exercise</span><span class="row-value" data-pref-value="sets"></span></span>
+                    <div class="seg" role="radiogroup" data-seg-group="sets"><button type="button" role="radio" data-seg="sets" data-val="1">1</button><button type="button" role="radio" data-seg="sets" data-val="2">2</button><button type="button" role="radio" data-seg="sets" data-val="3">3</button><button type="button" role="radio" data-seg="sets" data-val="4">4</button><button type="button" role="radio" data-seg="sets" data-val="5">5+</button></div>
+                  </div>
+                </div>
+                <p class="group-foot"><span id="style-note">Picking a style fills in reps, sets and effort. You can still change each one.</span></p>
+              </div>
+
+              <div class="train-section">
+                <p class="group-label">Intensity</p>
+                <div class="group">
+                  <div class="row row--stack">
+                    <span class="row-head"><span class="row-label">Ideal intensity</span><span class="row-value" data-pref-value="intensity"></span></span>
+                    <div class="seg" role="radiogroup" data-seg-group="intensity"><button type="button" role="radio" data-seg="intensity" data-val="easy">Easy</button><button type="button" role="radio" data-seg="intensity" data-val="moderate">Moderate</button><button type="button" role="radio" data-seg="intensity" data-val="hard">Hard</button></div>
+                  </div><div class="row row--stack">
+                    <span class="row-head"><span class="row-label">Last set of each exercise</span><span class="row-value" data-pref-value="lastSet"></span></span>
+                    <div class="seg" role="radiogroup" data-seg-group="lastSet"><button type="button" role="radio" data-seg="lastSet" data-val="reserve">Leave 1–2 reps</button><button type="button" role="radio" data-seg="lastSet" data-val="failure">To failure</button></div>
+                  </div><div class="row row--stack">
+                    <span class="row-head"><span class="row-label">Progression pace</span><span class="row-value" data-pref-value="pace"></span></span>
+                    <div class="seg" role="radiogroup" data-seg-group="pace"><button type="button" role="radio" data-seg="pace" data-val="steady">Steady</button><button type="button" role="radio" data-seg="pace" data-val="standard">Standard</button><button type="button" role="radio" data-seg="pace" data-val="fast">Fast</button></div>
+                  </div>
+                </div>
+                <p class="group-foot">Strongman AI suggests weights and reps to land in this effort range, and adds load at this pace.</p>
+              </div>
+
+              <div class="train-section">
+                <p class="group-label">Equipment access</p>
+                <div class="group">
+                  <div class="row row--stack">
+                    <span class="row-head"><span class="row-label">Where you train</span></span>
+                    <div class="seg" role="radiogroup" data-seg-group="location"><button type="button" role="radio" data-seg="location" data-val="gym">Gym</button><button type="button" role="radio" data-seg="location" data-val="home">Home</button><button type="button" role="radio" data-seg="location" data-val="travel">Travel</button><button type="button" role="radio" data-seg="location" data-val="park">Park</button></div>
+                  </div><button class="row" type="button" data-push="equipment">
+                    <span class="row-label">Equipment</span><span class="row-value" data-pref-value="equipCount"></span><svg class="row-chevron" width="10" height="16" viewBox="0 0 10 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 2 6 6-6 6"/></svg>
+                  </button><button class="row scan-row" type="button" data-action="scan-equipment">
+                    <span class="scan-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.6l1.4-2h5l1.4 2h1.6A2.5 2.5 0 0 1 20 8.5v8a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5v-8Z"/><circle cx="12" cy="12.5" r="3.5"/></svg></span>
+                    <span class="row-label">Scan your equipment<span class="row-sub">Point your camera around the room</span></span>
+                    <span class="scan-pill">Scan</span>
+                  </button>
+                </div>
+                <p class="group-foot">Only exercises you can do with this equipment are suggested.</p>
+              </div>
+
+              <div class="train-section">
+                <p class="group-label">Goal</p>
+                <div class="group">
+                  <button class="row" type="button" data-choose="goal">
+                    <span class="row-label">Primary goal</span><span class="row-value" data-pref-value="goal"></span><svg class="row-chevron" width="10" height="16" viewBox="0 0 10 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 2 6 6-6 6"/></svg>
+                  </button><button class="row" type="button" data-choose="experience">
+                    <span class="row-label">Experience</span><span class="row-value" data-pref-value="experience"></span><svg class="row-chevron" width="10" height="16" viewBox="0 0 10 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 2 6 6-6 6"/></svg>
+                  </button><div class="row row--stack">
+                    <span class="row-head"><span class="row-label">Training phase</span><span class="row-value" data-pref-value="phase"></span></span>
+                    <div class="seg" role="radiogroup" data-seg-group="phase"><button type="button" role="radio" data-seg="phase" data-val="build">Build</button><button type="button" role="radio" data-seg="phase" data-val="maintain">Maintain</button><button type="button" role="radio" data-seg="phase" data-val="cut">Cut</button><button type="button" role="radio" data-seg="phase" data-val="peak">Peak</button></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="train-section">
+                <p class="group-label">Advanced</p>
+                <div class="group">
+                  <button class="row" type="button" data-push="training-advanced">
+                    <span class="row-label">Advanced settings<span class="row-sub">Techniques, rest, tempo, 1RMs, injuries</span></span><svg class="row-chevron" width="10" height="16" viewBox="0 0 10 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 2 6 6-6 6"/></svg>
+                  </button>
+                </div>
+              </div>
+
+              <div class="train-section">
+                <p class="group-label">Recovery</p>
+                <div class="group">
+                  <div class="row">
+                    <span class="row-label">Rest-day reminders</span>
+                    <button class="switch" type="button" role="switch" aria-label="Rest-day reminders" data-setting="restReminders"></button>
+                  </div><div class="row">
+                    <span class="row-label">Auto deload every 6 weeks</span>
+                    <button class="switch" type="button" role="switch" aria-label="Auto deload every 6 weeks" data-setting="deload"></button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="footer-btns">
+                <button class="block-btn block-btn--dim" type="button" data-action="top">Go Back to Top</button>
+              </div>
+            </div>
+          </main>
+        </section>
+
+        <!-- Equipment access -->
+        <section class="view view--detail" data-view="equipment" hidden inert>
+          <header class="nav-bar">
+            <div class="nav-bar-bg" data-collapse></div>
+            <button class="back-btn" type="button" data-action="back">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5 8 12l7 7"/></svg>
+              Training
+            </button>
+            <span class="nav-title" data-collapse>Equipment</span>
+          </header>
+          <main class="scroller">
+            <header class="detail-header">
+              <h1 class="detail-title">Equipment</h1>
+              <p class="detail-kicker" id="equip-kicker"></p>
+            </header>
+            <div class="stack equip-stack">
+              <section class="scan-card">
+                <div class="scan-frame" aria-hidden="true"><i></i><i></i><i></i><i></i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.6l1.4-2h5l1.4 2h1.6A2.5 2.5 0 0 1 20 8.5v8a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5v-8Z"/><circle cx="12" cy="12.5" r="3.5"/></svg></div>
+                <h2 class="card-title">Scan your gym</h2>
+                <p class="card-sub">Walk around with your camera. We’ll check off everything we spot.</p>
+                <button class="pill pill--accent scan-cta" type="button" data-action="scan-equipment">Start Scan</button>
+              </section>
+              <div class="train-section">
+                <p class="group-label">Where you train</p>
+                <div class="group">
+                  <div class="row row--stack">
+                    <span class="row-head"><span class="row-label">Location</span><span class="row-value" data-pref-value="locationName"></span></span>
+                    <div class="seg" role="radiogroup" data-seg-group="location"><button type="button" role="radio" data-seg="location" data-val="gym">Gym</button><button type="button" role="radio" data-seg="location" data-val="home">Home</button><button type="button" role="radio" data-seg="location" data-val="travel">Travel</button><button type="button" role="radio" data-seg="location" data-val="park">Park</button></div>
+                  </div>
+                </div>
+                <p class="group-foot">Each place keeps its own list. Switch here before a session somewhere new.</p>
+              </div>
+              <div id="equip-groups"></div>
+              <div class="train-section">
+                <p class="group-label">Weights</p>
+                <div class="group">
+                  <div class="row">
+                    <span class="row-label">Heaviest dumbbell</span>
+                    <span class="bump"><button type="button" data-bump="dbMax" data-dir="-1" aria-label="Lighter">−</button><b data-pref-value="dbMax"></b><button type="button" data-bump="dbMax" data-dir="1" aria-label="Heavier">+</button></span>
+                  </div>
+                  <div class="row row--stack">
+                    <span class="row-head"><span class="row-label">Smallest weight jump</span><span class="row-value" data-pref-value="jump"></span></span>
+                    <div class="seg" role="radiogroup" data-seg-group="jump"><button type="button" role="radio" data-seg="jump" data-val="0"></button><button type="button" role="radio" data-seg="jump" data-val="1"></button><button type="button" role="radio" data-seg="jump" data-val="2"></button></div>
+                  </div>
+                </div>
+                <p class="group-foot">Suggested weights round to what you can actually load.</p>
+              </div>
+            </div>
+          </main>
+        </section>
+
+        <!-- Advanced training settings -->
+        <section class="view view--detail" data-view="training-advanced" hidden inert>
+          <header class="nav-bar">
+            <div class="nav-bar-bg" data-collapse></div>
+            <button class="back-btn" type="button" data-action="back">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5 8 12l7 7"/></svg>
+              Training
+            </button>
+            <span class="nav-title" data-collapse>Advanced</span>
+          </header>
+          <main class="scroller">
+            <header class="detail-header">
+              <h1 class="detail-title">Advanced</h1>
+              <p class="detail-kicker">Fine-tune how workouts are built. Defaults work for most people.</p>
+            </header>
+            <div class="stack equip-stack">
+
+              <div class="train-section">
+                <p class="group-label">Programming</p>
+                <div class="group">
+                  <button class="row" type="button" data-choose="program">
+                    <span class="row-label">Program</span><span class="row-value" data-pref-value="program"></span><svg class="row-chevron" width="10" height="16" viewBox="0 0 10 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 2 6 6-6 6"/></svg>
+                  </button>
+                  <button class="row" type="button" data-choose="periodization">
+                    <span class="row-label">Periodization</span><span class="row-value" data-pref-value="periodization"></span><svg class="row-chevron" width="10" height="16" viewBox="0 0 10 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 2 6 6-6 6"/></svg>
+                  </button><div class="row row--stack">
+                    <span class="row-head"><span class="row-label">Base weights on</span><span class="row-value" data-pref-value="basis"></span></span>
+                    <div class="seg" role="radiogroup" data-seg-group="basis"><button type="button" role="radio" data-seg="basis" data-val="recent">Recent sets</button><button type="button" role="radio" data-seg="basis" data-val="percent">% of 1RM</button></div>
+                  </div>
+                </div>
+              </div>
+              <div class="train-section" data-show-if="basis=percent">
+                <p class="group-label">One-rep maxes</p>
+                <div class="group">
+                  <label class="row"><span class="row-label">Squat</span><input class="row-input" type="text" inputmode="decimal" data-num="squat" aria-label="Squat one-rep max"><span class="row-value" data-pref-value="unit"></span></label><label class="row"><span class="row-label">Bench press</span><input class="row-input" type="text" inputmode="decimal" data-num="bench" aria-label="Bench press one-rep max"><span class="row-value" data-pref-value="unit"></span></label><label class="row"><span class="row-label">Deadlift</span><input class="row-input" type="text" inputmode="decimal" data-num="deadlift" aria-label="Deadlift one-rep max"><span class="row-value" data-pref-value="unit"></span></label><label class="row"><span class="row-label">Overhead press</span><input class="row-input" type="text" inputmode="decimal" data-num="ohp" aria-label="Overhead press one-rep max"><span class="row-value" data-pref-value="unit"></span></label><label class="row" data-show-if="style=weightlifting"><span class="row-label">Snatch</span><input class="row-input" type="text" inputmode="decimal" data-num="snatch" aria-label="Snatch one-rep max"><span class="row-value" data-pref-value="unit"></span></label><label class="row" data-show-if="style=weightlifting"><span class="row-label">Clean &amp; jerk</span><input class="row-input" type="text" inputmode="decimal" data-num="cj" aria-label="Clean &amp; jerk one-rep max"><span class="row-value" data-pref-value="unit"></span></label>
+                </div>
+                <p class="group-foot">Working weights are set as a percentage of these.</p>
+              </div>
+              <div class="train-section" data-show-if="phase=peak">
+                <p class="group-label">Competition</p>
+                <div class="group">
+                  <label class="row"><span class="row-label">Meet or event date</span><input class="row-input row-input--date" type="date" data-num="meetDate" aria-label="Meet date"></label>
+                </div>
+                <p class="group-foot">Volume tapers in the last 3 weeks so you peak on the day.</p>
+              </div>
+
+              <div class="train-section">
+                <p class="group-label">Sets</p>
+                <div class="group">
+                  <div class="row row--stack">
+                    <span class="row-head"><span class="row-label">Rest between sets</span><span class="row-value" data-pref-value="rest"></span></span>
+                    <div class="seg" role="radiogroup" data-seg-group="rest"><button type="button" role="radio" data-seg="rest" data-val="auto">Auto</button><button type="button" role="radio" data-seg="rest" data-val="60">1m</button><button type="button" role="radio" data-seg="rest" data-val="120">2m</button><button type="button" role="radio" data-seg="rest" data-val="180">3m</button><button type="button" role="radio" data-seg="rest" data-val="300">5m</button></div>
+                  </div><div class="row row--stack">
+                    <span class="row-head"><span class="row-label">Tempo</span><span class="row-value" data-pref-value="tempo"></span></span>
+                    <div class="seg" role="radiogroup" data-seg-group="tempo"><button type="button" role="radio" data-seg="tempo" data-val="normal">Normal</button><button type="button" role="radio" data-seg="tempo" data-val="slow">Slow lowering</button><button type="button" role="radio" data-seg="tempo" data-val="explosive">Explosive</button></div>
+                  </div><div class="row">
+                    <span class="row-label">Warm-up sets<span class="row-sub">Ramp up before your first working set</span></span>
+                    <button class="switch" type="button" role="switch" aria-label="Warm-up sets" data-setting="warmups"></button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="train-section">
+                <p class="group-label">Intensity techniques</p>
+                <div class="group">
+                  <div class="row row--stack">
+                    <span class="row-head"><span class="row-label">Allow in workouts</span></span>
+                    <div class="chips" role="group"><button type="button" class="chip" data-chip="techniques" data-val="drop">Drop sets</button><button type="button" class="chip" data-chip="techniques" data-val="restpause">Rest-pause</button><button type="button" class="chip" data-chip="techniques" data-val="superset">Supersets</button><button type="button" class="chip" data-chip="techniques" data-val="forced">Forced reps</button><button type="button" class="chip" data-chip="techniques" data-val="negatives">Negatives</button><button type="button" class="chip" data-chip="techniques" data-val="myo">Myo-reps</button><button type="button" class="chip" data-chip="techniques" data-val="cluster">Cluster sets</button><button type="button" class="chip" data-chip="techniques" data-val="partials">Partials</button></div>
+                  </div>
+                </div>
+                <p class="group-foot">Used on the last set of an exercise, only when they fit your style.</p>
+              </div>
+
+              <div class="train-section">
+                <p class="group-label">Exercise choice</p>
+                <div class="group">
+                  <div class="row row--stack">
+                    <span class="row-head"><span class="row-label">Variety</span><span class="row-value" data-pref-value="variety"></span></span>
+                    <div class="seg" role="radiogroup" data-seg-group="variety"><button type="button" role="radio" data-seg="variety" data-val="staples">Same lifts</button><button type="button" role="radio" data-seg="variety" data-val="some">Some</button><button type="button" role="radio" data-seg="variety" data-val="rotate">Rotate often</button></div>
+                  </div><div class="row row--stack">
+                    <span class="row-head"><span class="row-label">Priority muscles</span></span>
+                    <div class="chips" role="group"><button type="button" class="chip" data-chip="priority" data-val="chest">Chest</button><button type="button" class="chip" data-chip="priority" data-val="back">Back</button><button type="button" class="chip" data-chip="priority" data-val="shoulders">Shoulders</button><button type="button" class="chip" data-chip="priority" data-val="arms">Arms</button><button type="button" class="chip" data-chip="priority" data-val="glutes">Glutes</button><button type="button" class="chip" data-chip="priority" data-val="quads">Quads</button><button type="button" class="chip" data-chip="priority" data-val="hamstrings">Hamstrings</button><button type="button" class="chip" data-chip="priority" data-val="calves">Calves</button><button type="button" class="chip" data-chip="priority" data-val="core">Core</button></div>
+                  </div>
+                </div>
+                <p class="group-foot">Priority muscles get extra sets and go first in the workout.</p>
+              </div>
+
+              <div class="train-section">
+                <p class="group-label">Limitations</p>
+                <div class="group">
+                  <div class="row row--stack">
+                    <span class="row-head"><span class="row-label">Go easy on</span></span>
+                    <div class="chips" role="group"><button type="button" class="chip" data-chip="limits" data-val="lowback">Lower back</button><button type="button" class="chip" data-chip="limits" data-val="knees">Knees</button><button type="button" class="chip" data-chip="limits" data-val="shoulders">Shoulders</button><button type="button" class="chip" data-chip="limits" data-val="elbows">Elbows</button><button type="button" class="chip" data-chip="limits" data-val="wrists">Wrists</button><button type="button" class="chip" data-chip="limits" data-val="hips">Hips</button><button type="button" class="chip" data-chip="limits" data-val="neck">Neck</button><button type="button" class="chip" data-chip="limits" data-val="pregnancy">Pregnancy / postpartum</button><button type="button" class="chip" data-chip="limits" data-val="seated">Seated exercises only</button></div>
+                  </div>
+                </div>
+                <p class="group-foot">Exercises that load these are swapped for safer options.</p>
+              </div>
+
+              <div class="train-section">
+                <p class="group-label">Schedule</p>
+                <div class="group">
+                  <div class="row">
+                    <span class="row-label">Flexible schedule<span class="row-sub">No fixed days — train whenever you can</span></span>
+                    <button class="switch" type="button" role="switch" aria-label="Flexible schedule" data-setting="flexible"></button>
+                  </div><div class="row">
+                    <span class="row-label">Two sessions a day<span class="row-sub">Split long days into AM and PM</span></span>
+                    <button class="switch" type="button" role="switch" aria-label="Two sessions a day" data-setting="twoADay"></button>
+                  </div><div class="row row--stack">
+                    <span class="row-head"><span class="row-label">Conditioning</span><span class="row-value" data-pref-value="cardio"></span></span>
+                    <div class="seg" role="radiogroup" data-seg-group="cardio"><button type="button" role="radio" data-seg="cardio" data-val="0">None</button><button type="button" role="radio" data-seg="cardio" data-val="1">1–2×</button><button type="button" role="radio" data-seg="cardio" data-val="3">3+×</button></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </main>
+        </section>
+      </div>
+
+      <!-- ===== Stats tab ===== -->
+      <div class="tab-panel" data-panel="stats" hidden>
+
+        <!-- Stats root -->
+        <section class="view" data-view="stats-root">
+          <div class="compact-header" data-collapse aria-hidden="true">
+            <span class="compact-title">Your Stats +</span>
+            <button class="compact-avatar" type="button" data-sheet="sheet-profile" data-detent="large" aria-label="Account">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 20.5c1.4-3.6 4.5-5.5 8-5.5s6.6 1.9 8 5.5"/></svg>
+            </button>
+          </div>
+
+          <main class="scroller">
+            <header class="page-header">
+              <h1 class="page-title">Your Stats +</h1>
+              <button class="profile-btn" type="button" data-sheet="sheet-profile" data-detent="large" aria-label="Account">
+                <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><circle cx="12" cy="7.6" r="4.1"/><path d="M3.6 21c1.2-4.2 4.6-6.6 8.4-6.6s7.2 2.4 8.4 6.6"/></svg>
+              </button>
+            </header>
+
+            <div class="stack">
+
+              <!-- Weekly summary -->
+              <section class="workout-card summary-card">
+                <h2 class="card-title" id="latest-report-title">Weekly Summary</h2>
+                <p class="card-sub" id="latest-report-sub">Reflect on your training and visualize your progress for the week</p>
+                <div class="actions">
+                  <button class="text-btn" type="button" data-push="reports">View All Reports</button>
+                  <button class="pill pill--dark" type="button" data-report="0">
+                    View Report
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 5.5 19.5 12 13 18.5"/></svg>
+                  </button>
+                </div>
+              </section>
+
+              <h2 class="section-title">Overview</h2>
+
+              <!-- Goal streak -->
+              <section class="hero-stat" data-stat="streak" role="button" tabindex="0" aria-label="Goal streak history">
+                <div class="hero-stat-head">
+                  <h3 class="hero-stat-title">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c1 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2.2 1-3.6 2-4.6.3 1.6 1.2 2.6 2.3 2.6C11 8.5 11 5.5 12 3Z"/></svg>
+                    Goal streak
+                  </h3>
+                  <button class="hero-info" type="button" data-sheet="sheet-streak-info" data-detent="fit" aria-label="About goal streak">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6M12 7.5v.01"/></svg>
+                  </button>
+                </div>
+                <div class="dot-num" id="streak-num">0</div>
+                <p class="hero-stat-caption" id="streak-caption">weeks · best 0</p>
+                <svg class="hero-curve" id="streak-curve" aria-hidden="true"></svg>
+              </section>
+
+              <!-- Key metrics -->
+              <div class="metric-grid">
+                <section class="card metric" data-stat="workouts" role="button" tabindex="0" aria-label="Workouts history">
+                  <h3 class="metric-label">Workouts</h3>
+                  <div class="metric-value"></div>
+                  <span class="metric-sub"></span>
+                </section>
+                <section class="card metric" data-stat="volume" role="button" tabindex="0" aria-label="Volume history">
+                  <h3 class="metric-label">Volume</h3>
+                  <div class="metric-value"></div>
+                  <span class="metric-sub"></span>
+                </section>
+                <section class="card metric" data-stat="sleep">
+                  <h3 class="metric-label">Avg sleep</h3>
+                  <div class="metric-value"></div>
+                  <span class="metric-sub"></span>
+                </section>
+                <section class="card metric" data-stat="effort">
+                  <h3 class="metric-label">Avg effort</h3>
+                  <div class="metric-value"></div>
+                  <span class="metric-sub"></span>
+                </section>
+              </div>
+
+              <!-- Score trend -->
+              <section class="card stat-card" data-stat="score" role="button" tabindex="0" aria-label="Weekly score history">
+                <div class="card-head">
+                  <h3 class="card-title">Weekly score</h3>
+                  <span class="card-meta">Last 12 weeks</span>
+                </div>
+                <div class="trend-chart" id="trend-chart"></div>
+                <div class="trend-axis"><span id="trend-start"></span><span id="trend-end"></span></div>
+                <p class="stat-note" id="trend-note"></p>
+              </section>
+
+              <!-- Personal records -->
+              <h2 class="section-title">Personal records</h2>
+              <section class="card records">
+                <div class="line-list" id="pr-list" style="padding: 0"></div>
+              </section>
+
+              <!-- Muscle balance -->
+              <section class="card stat-card" data-stat="balance" role="button" tabindex="0" aria-label="Muscle balance report">
+                <div class="card-head">
+                  <h3 class="card-title">Muscle balance</h3>
+                  <span class="card-meta">Sets · last 30 days</span>
+                </div>
+                <div class="balance" id="balance"></div>
+                <p class="stat-note" id="balance-note"></p>
+              </section>
+
+              <div class="footer-btns">
+                <button class="block-btn block-btn--dim" type="button" id="stats-all-reports" data-push="reports">View All Reports</button>
+                <button class="block-btn block-btn--dim" type="button" data-action="top">Go Back to Top</button>
+              </div>
+            </div>
+          </main>
+        </section>
+
+        <!-- Pushed: all reports -->
+        <section class="view view--detail" data-view="reports" hidden inert>
+          <header class="nav-bar nav-bar--bar">
+            <div class="nav-bar-bg" data-collapse></div>
+            <button class="icon-btn icon-btn--back" type="button" data-action="back" aria-label="Back">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H5M11 5.5 4.5 12 11 18.5"/></svg>
+            </button>
+            <span class="nav-title">Your Summary</span>
+            <button class="icon-btn icon-btn--avatar" type="button" data-sheet="sheet-profile" data-detent="large" aria-label="Account">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 20.5c1.4-3.6 4.5-5.5 8-5.5s6.6 1.9 8 5.5"/></svg>
+            </button>
+          </header>
+          <main class="scroller" data-collapse-from="0">
+            <div class="list-top"></div>
+            <div class="report-list" id="report-list"></div>
+          </main>
+        </section>
+
+        <!-- Pushed: one stat's history + explanation -->
+        <section class="view view--detail" data-view="stat" hidden inert>
+          <header class="nav-bar nav-bar--bar">
+            <div class="nav-bar-bg" data-collapse></div>
+            <button class="icon-btn icon-btn--back" type="button" data-action="back" aria-label="Back">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H5M11 5.5 4.5 12 11 18.5"/></svg>
+            </button>
+            <span class="nav-title" id="stat-nav-title"></span>
+            <button class="icon-btn icon-btn--avatar" type="button" data-sheet="sheet-profile" data-detent="large" aria-label="Account">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 20.5c1.4-3.6 4.5-5.5 8-5.5s6.6 1.9 8 5.5"/></svg>
+            </button>
+          </header>
+          <main class="scroller" data-collapse-from="0">
+            <div id="stat-body"></div>
+          </main>
+        </section>
+
+        <!-- Pushed: one weekly report -->
+        <section class="view view--detail" data-view="report" hidden inert>
+          <header class="nav-bar nav-bar--bar">
+            <div class="nav-bar-bg" data-collapse></div>
+            <button class="icon-btn icon-btn--back" type="button" data-action="back" aria-label="Back">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H5M11 5.5 4.5 12 11 18.5"/></svg>
+            </button>
+            <span class="nav-title" id="report-range"></span>
+            <button class="icon-btn icon-btn--avatar" type="button" data-sheet="sheet-profile" data-detent="large" aria-label="Account">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 20.5c1.4-3.6 4.5-5.5 8-5.5s6.6 1.9 8 5.5"/></svg>
+            </button>
+          </header>
+          <main class="scroller" data-collapse-from="0">
+            <div id="report-body"></div>
+          </main>
+        </section>
+      </div>
+
+      <!-- Bottom nav -->
+      <nav class="tab-bar" aria-label="Primary">
+        <button class="tab is-active" type="button" data-tab="home" aria-current="page">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M3.5 10.2 12 3.5l8.5 6.7V19a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 19v-8.8Z"/><path d="M9.5 20.5v-5.5a2.5 2.5 0 0 1 5 0v5.5"/></svg>
+          Home
+        </button>
+        <button class="tab" type="button" data-tab="training">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>
+          Training
+        </button>
+        <button class="tab" type="button" data-tab="stats">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5a8.5 8.5 0 1 0 8.5 8.5H12V3.5Z"/><path d="M15 3.9A8.5 8.5 0 0 1 20.1 9H15V3.9Z"/></svg>
+          Stats
+        </button>
+        <button class="tab" type="button" data-tab="start">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="2"/><path d="M12 8v8M8 12h8"/></svg>
+          Start
+        </button>
+        <span class="dock-mini" aria-hidden="true"></span>
+      </nav>
+
+      <!-- Minimized live workout -->
+      <button class="live-bar" type="button" data-action="open-workout" hidden>
+        <span class="live-text" id="live-title"></span>
+        <span class="live-time" id="live-time" aria-label="Time since last set">0:00</span>
+      </button>
+    </div>
+
+    <!-- Live workout (full-screen cover) -->
+    <section class="workout" id="workout" aria-label="Live workout" hidden>
+      <div class="wo-live">
+        <header class="wo-header">
+          <span class="wo-grabber" aria-hidden="true"></span>
+          <button class="wo-icon" type="button" id="wo-head-btn" data-action="minimize-workout" aria-label="Minimize workout">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <button class="wo-plan-chip" type="button" data-sheet="sheet-plan" id="wo-plan-chip" aria-label="Change today’s plan" hidden>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4 3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"/></svg>
+            Plan: <b id="wo-plan-day"></b>
+          </button>
+          <button class="pill pill--dark wo-finish is-cancel" type="button" data-action="cancel-workout">Cancel</button>
+        </header>
+
+        <main class="wo-body">
+          <section class="wo-pick" id="wo-pick">
+            <h2 class="wo-name">Pick an exercise</h2>
+            <p class="wo-set" id="wo-pick-sub"></p>
+            <label class="wo-search">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+              <input id="wo-search" type="search" placeholder="Search exercises" autocomplete="off" enterkeyhint="search" aria-label="Search exercises">
+            </label>
+            <div class="scroller wo-pick-list" id="wo-pick-list"></div>
+          </section>
+
+          <section class="wo-log-view" id="wo-log-view" hidden>
+          <button class="wo-ex-btn" type="button" data-action="pick-exercise" aria-label="Change exercise">
+            <span class="wo-name" id="wo-name"></span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <p class="wo-set" id="wo-set"></p>
+          <section class="hero-stat wo-card" id="wo-card" aria-live="polite">
+            <button class="wo-val" type="button" data-scrub="weight" data-sheet="sheet-adjust-set" aria-label="Adjust weight">
+              <div class="dot-num" id="wo-weight"></div>
+              <span class="wo-val-unit" id="wo-weight-unit">lb</span>
+            </button>
+            <button class="wo-val" type="button" data-scrub="reps" data-sheet="sheet-adjust-set" aria-label="Adjust reps">
+              <div class="dot-num" id="wo-reps"></div>
+              <span class="wo-val-unit" id="wo-reps-unit">reps</span>
+            </button>
+          </section>
+          <p class="wo-hint">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18M7 8l-4 4 4 4M17 8l4 4-4 4"/></svg>
+            Scroll sideways on a number to adjust
+          </p>
+          </section>
+        </main>
+
+        <div class="wo-foot">
+          <div class="wo-actions" id="wo-actions">
+            <button class="block-btn wo-action wo-log is-rec" type="button" data-action="log-set" id="wo-log"></button>
+            <button class="block-btn wo-action wo-end" type="button" data-action="finish-exercise" id="wo-end">Finish Exercise</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="wo-done" hidden></div>
+    </section>
+
+    <!-- Sheet -->
+    <div class="scrim" hidden></div>
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" hidden>
+      <div class="sheet-header">
+        <span class="sheet-grabber" aria-hidden="true"></span>
+        <button class="sheet-back" type="button" data-action="sheet-back" hidden>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5 8 12l7 7"/></svg>
+          <span class="sheet-back-label"></span>
+        </button>
+        <span class="sheet-title" id="sheet-title"></span>
+        <button class="sheet-close" type="button" data-action="close-sheet" aria-label="Close">
+          <svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M2 2l10 10M12 2 2 12"/></svg>
+        </button>
+      </div>
+      <div class="sheet-body"></div>
+    </div>
+
+  </div>
+
+  <!-- Sheet contents -->
+  <template id="sheet-profile" data-title="Account">
+    <header class="acct-head">
+      <span class="acct-avatar" aria-hidden="true" data-profile="initials"></span>
+      <h2 class="acct-name" data-profile="name"></h2>
+      <p class="acct-email" data-profile="email"></p>
+    </header>
+    <p class="group-label">Your info</p>
+    <div class="group">
+      <button class="row" type="button" data-edit="name"><span class="row-label">Name</span><span class="row-value" data-profile="name"></span><svg class="row-chevron" width="10" height="16" viewBox="0 0 10 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 2 6 6-6 6"/></svg></button>
+      <button class="row" type="button" data-edit="email"><span class="row-label">Email</span><span class="row-value" data-profile="email"></span><svg class="row-chevron" width="10" height="16" viewBox="0 0 10 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 2 6 6-6 6"/></svg></button>
+      <button class="row" type="button" data-edit="weight"><span class="row-label">Body weight</span><span class="row-value" data-profile="weight"></span><svg class="row-chevron" width="10" height="16" viewBox="0 0 10 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 2 6 6-6 6"/></svg></button>
+      <button class="row" type="button" data-edit="birthday"><span class="row-label">Birthday</span><span class="row-value" data-profile="birthday"></span><svg class="row-chevron" width="10" height="16" viewBox="0 0 10 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 2 6 6-6 6"/></svg></button>
+    </div>
+    <p class="group-label">Sign-in &amp; security</p>
+    <div class="group">
+      <button class="row" type="button" data-edit="password"><span class="row-label">Password</span><span class="row-value" data-profile="password"></span><svg class="row-chevron" width="10" height="16" viewBox="0 0 10 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 2 6 6-6 6"/></svg></button>
+      <button class="row" type="button" data-edit="delete"><span class="row-label">Delete account</span><svg class="row-chevron" width="10" height="16" viewBox="0 0 10 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 2 6 6-6 6"/></svg></button>
+    </div>
+    <div id="conn-lists"></div>
+    <p class="group-label">App</p>
+    <div class="group">
+      <div class="row">
+        <span class="row-label">Workout reminders</span>
+        <button class="switch" type="button" role="switch" aria-label="Workout reminders" data-setting="reminders"></button>
+      </div>
+      <div class="row">
+        <span class="row-label">Haptics</span>
+        <button class="switch" type="button" role="switch" aria-label="Haptics" data-setting="haptics"></button>
+      </div>
+      <button class="row" type="button" data-choose="units"><span class="row-label">Units</span><span class="row-value" data-pref-value="units"></span><svg class="row-chevron" width="10" height="16" viewBox="0 0 10 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 2 6 6-6 6"/></svg></button>
+    </div>
+    <div class="group sign-out">
+      <button class="row" type="button" data-edit="signout"><span class="row-label">Sign Out</span></button>
+    </div>
+  </template>
+
+  <template id="sheet-streak-info" data-title="Goal streak">
+    <p class="sheet-copy">Your streak is how many weeks in a row you’ve hit your weekly target of <strong data-pref-value="days"></strong>.</p>
+    <div class="group">
+      <div class="row"><span class="row-label">What counts<span class="row-sub">Any finished workout, even a short one</span></span></div>
+      <div class="row"><span class="row-label">Rest and skipped days<span class="row-sub">Don’t break it as long as the week hits its target</span></span></div>
+      <div class="row"><span class="row-label">When it resets<span class="row-sub">After a full Monday–Sunday week under target</span></span></div>
+    </div>
+    <div class="group">
+      <button class="row" type="button" data-tab-link="training"><span class="row-label">Change weekly target</span><svg class="row-chevron" width="10" height="16" viewBox="0 0 10 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 2 6 6-6 6"/></svg></button>
+    </div>
+    <button class="block-btn sheet-cta" type="button" data-action="close-sheet">Got It</button>
+  </template>
+
+  <template id="sheet-score-info" data-title="Week score">
+    <p class="sheet-copy">Your week is scored out of <strong>75</strong>: three areas worth 25 points each. It resets every Monday.</p>
+    <div class="group">
+      <div class="row"><span class="row-label">Rest and Recovery<span class="row-sub">Rest days taken against your plan</span></span><span class="row-value">25</span></div>
+      <div class="row"><span class="row-label">Training Efficiency<span class="row-sub">Muscle groups covered and sets per exercise</span></span><span class="row-value">25</span></div>
+      <div class="row"><span class="row-label">Effort Consistency<span class="row-sub">Planned sessions done and reps in range</span></span><span class="row-value">25</span></div>
+    </div>
+    <button class="block-btn sheet-cta" type="button" data-action="close-sheet">Got It</button>
+  </template>
+
+  <template id="sheet-onboard" data-title=""></template>
+
+  <template id="sheet-scan" data-title="Scan equipment">
+    <div class="scan-card scan-card--sheet">
+      <div class="scan-frame" aria-hidden="true"><i></i><i></i><i></i><i></i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.6l1.4-2h5l1.4 2h1.6A2.5 2.5 0 0 1 20 8.5v8a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5v-8Z"/><circle cx="12" cy="12.5" r="3.5"/></svg></div>
+      <h2 class="card-title">Camera scan is coming soon</h2>
+      <p class="card-sub">You’ll point your camera around the gym and we’ll check off each piece of equipment we recognise. For now, pick them from the list.</p>
+    </div>
+    <button class="block-btn sheet-cta" type="button" data-action="close-sheet">Got It</button>
+  </template>
+
+  <template id="sheet-choice" data-title="">
+    <div class="group" id="choice-list"></div>
+    <p class="group-foot" id="choice-foot"></p>
+  </template>
+
+  <template id="sheet-adjust-set" data-title="Adjust set">
+    <div class="group">
+      <div class="adjust-row">
+        <button class="step-btn" type="button" data-step="weight" data-dir="-1" aria-label="Decrease weight">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14"/></svg>
+        </button>
+        <span class="adjust-value">
+  <span class="adjust-label">Weight</span>
+  <span class="adjust-num" id="adj-weight">0</span><small id="adj-weight-unit">lb</small>
+        </span>
+        <button class="step-btn" type="button" data-step="weight" data-dir="1" aria-label="Increase weight">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M12 5v14"/></svg>
+        </button>
+      </div>
+      <div class="adjust-row">
+        <button class="step-btn" type="button" data-step="reps" data-dir="-1" aria-label="Decrease reps">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14"/></svg>
+        </button>
+        <span class="adjust-value">
+  <span class="adjust-label">Reps</span>
+  <span class="adjust-num" id="adj-reps">0</span>
+        </span>
+        <button class="step-btn" type="button" data-step="reps" data-dir="1" aria-label="Increase reps">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M12 5v14"/></svg>
+        </button>
+      </div>
+    </div>
+    <button class="block-btn sheet-cta" type="button" data-action="close-sheet">Done</button>
+  </template>
+
+  <template id="sheet-plan" data-title="Today’s plan">
+    <p class="sheet-copy">Choose what to train today.</p>
+    <div class="plan-list" id="plan-list"></div>
+  </template>
+
+  <template id="sheet-skip" data-title="Skip today’s workout?">
+    <p class="sheet-copy">Tell us why and we’ll adjust your plan. Skipping is fine — rest is part of training.</p>
+    <p class="group-label">Reason</p>
+    <div class="group" id="skip-reasons">
+      <button class="row choice-row" type="button" data-skip-reason="Sore or recovering"><span class="row-label">Sore or recovering</span><svg class="row-check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button>
+      <button class="row choice-row" type="button" data-skip-reason="Injured or in pain"><span class="row-label">Injured or in pain</span><svg class="row-check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button>
+      <button class="row choice-row" type="button" data-skip-reason="Too tired"><span class="row-label">Too tired</span><svg class="row-check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button>
+      <button class="row choice-row" type="button" data-skip-reason="No time"><span class="row-label">No time</span><svg class="row-check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button>
+      <button class="row choice-row" type="button" data-skip-reason="Sick"><span class="row-label">Sick</span><svg class="row-check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button>
+      <button class="row choice-row" type="button" data-skip-reason="Traveling or no gym"><span class="row-label">Traveling or no gym</span><svg class="row-check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button>
+    </div>
+    <input class="sheet-field" id="skip-note" type="text" placeholder="Add a note (optional)" autocomplete="off" aria-label="Note">
+    <button class="block-btn sheet-cta" type="button" data-action="confirm-skip">Skip Workout</button>
+    <button class="block-btn block-btn--dim" type="button" data-action="close-sheet" style="margin-top: 12px">Keep Workout</button>
+  </template>
+
+  <template id="sheet-finish" data-title="Finish workout?">
+    <p class="sheet-copy" id="finish-copy"></p>
+    <button class="block-btn sheet-cta" type="button" data-action="confirm-finish" id="finish-confirm">Finish Workout</button>
+    <button class="block-btn block-btn--dim" type="button" data-action="close-sheet" style="margin-top: 12px">Keep Going</button>
+  </template>
+
+  <template id="sheet-sections" data-title="Jump to">
+    <div class="group">
+      <button class="row" type="button" data-jump="score"><span class="row-label">Your Score</span></button>
+      <button class="row" type="button" data-jump="rest"><span class="row-label">Rest and Recovery</span></button>
+      <button class="row" type="button" data-jump="efficiency"><span class="row-label">Training Efficiency</span></button>
+      <button class="row" type="button" data-jump="consistency"><span class="row-label">Effort Consistency</span></button>
+    </div>
+  </template>
+
+  <script src="/shared/offline-db.js"></script>
+  <script src="/shared/push-client.js"></script>
+  <script src="/shared/units.js"></script>
+  <script src="/shared/strength-stats.js"></script>
+  <script src="/shared/workout-log.js"></script>
+  <script src="/shared/pr-log.js"></script>
+  <script src="/shared/training-sync.js"></script>
+  <script src="/shared/app-data.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>
