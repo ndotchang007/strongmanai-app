@@ -1,9 +1,12 @@
 /**
  * API client and session. Identical in the landing, blog and app repos (needs sites.js first).
  *
- * People sign in on www and use the app on app.strongmanai.com, so the session lives in a
- * cookie shared by the subdomains. www and blog only ever read that cookie. The app also keeps
- * the full profile in localStorage, which survives browsers that expire script cookies early.
+ * People sign in on www and use the app on app.strongmanai.com. Page scripts never see the
+ * login token: the API keeps it in an HttpOnly cookie shared by the subdomains, and every
+ * request sends it with credentials: 'include'. The API also sets a readable marker cookie
+ * holding only the signed-in user's id. Alongside it, the sites share the profile (name,
+ * settings; never the token) in a script cookie, and the app keeps a copy in localStorage.
+ * Someone counts as signed in only while the marker is there and matches the profile.
  */
 (function () {
   var PRODUCTION_API_BASE = 'https://api.strongmanai.com/api/v1';
@@ -46,6 +49,8 @@
   var API_BASE = resolveApiBase();
   var USER_KEY = 'strongmanai_user';
   var SESSION_COOKIE = 'strongmanai_shared_session';
+  /** Set and cleared by the API; holds only the user id. */
+  var SIGNED_IN_COOKIE = 'strongmanai_signed_in';
   var SESSION_MAX_AGE_SEC = 60 * 24 * 60 * 60;
   var IS_APP = window.SITES.current === 'app';
 
@@ -66,7 +71,6 @@
         id: user.id,
         username: user.username,
         email: user.email,
-        token: user.token,
         emailVerified: user.emailVerified,
         notifyEmail: user.notifyEmail,
         notifyPush: user.notifyPush,
@@ -95,12 +99,28 @@
     }
   }
 
+  function signedInId() {
+    var id = window.SITES.readCookie(SIGNED_IN_COOKIE);
+    return id ? String(id) : null;
+  }
+
+  function withoutToken(user) {
+    if (!user || !('token' in user)) return user;
+    var copy = Object.assign({}, user);
+    delete copy.token;
+    return copy;
+  }
+
   function getCurrentUser() {
+    var id = signedInId();
+    if (!id) return null;
     var shared = readSessionCookie();
+    if (shared && String(shared.id) !== id) shared = null;
     if (!IS_APP) return shared;
     var stored = readStoredUser();
-    // A different session in the cookie means someone just signed in on www.
-    if (shared && (!stored || stored.id !== shared.id || stored.token !== shared.token)) {
+    if (stored && String(stored.id) !== id) stored = null;
+    // A profile in the cookie but not here means someone just signed in on www.
+    if (shared && !stored) {
       try {
         localStorage.setItem(USER_KEY, JSON.stringify(shared));
       } catch (e) {}
@@ -109,15 +129,46 @@
     return stored;
   }
 
-  /** Before the split everything ran on www: carry that sign-in over once. */
+  /**
+   * Older builds kept the token in localStorage (www) or in the shared cookie. Trade such a
+   * token for the HttpOnly cookie once, then forget it.
+   */
   function migrateOldSession() {
+    var shared = readSessionCookie();
+    if (shared && shared.token) writeSessionCookie(shared);
     if (window.SITES.current !== 'www') return;
     var old = readStoredUser();
-    if (old && old.token && !readSessionCookie()) writeSessionCookie(old);
     try {
       localStorage.removeItem(USER_KEY);
       document.cookie = 'strongmanai_session=; Max-Age=0; Path=/';
     } catch (e) {}
+    var oldToken = (old && old.token) || (shared && shared.token);
+    if (!oldToken || signedInId()) return;
+    fetch(API_BASE + '/users/session', {
+      method: 'POST',
+      credentials: 'include',
+      headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + oldToken }
+    })
+      .then(function (res) {
+        if (!res.ok) return;
+        return res.json().then(function (body) {
+          setCurrentUser(mergeServerUser(withoutToken(old || shared), body));
+          var path = window.location.pathname.replace(/\/$/, '') || '/';
+          if (path === '/' || path === '/login') window.location.replace(resolvePostAuthPath());
+        });
+      })
+      .catch(function () {});
+  }
+
+  /** The app renews the HttpOnly cookie about once a day, so active people stay signed in. */
+  var RENEWED_KEY = 'strongmanai_session_renewed';
+  function renewSession() {
+    if (!IS_APP || !isLoggedIn()) return;
+    try {
+      if (Date.now() - Number(localStorage.getItem(RENEWED_KEY) || 0) < 24 * 60 * 60 * 1000) return;
+      localStorage.setItem(RENEWED_KEY, String(Date.now()));
+    } catch (e) {}
+    apiPost('/users/session', {}).catch(function () {});
   }
 
   var BADGES_STORE_KEY = 'strongman_user_badges_v1';
@@ -141,40 +192,43 @@
     } catch (e) {}
   }
 
+  /** Only the API can remove the HttpOnly token cookie. Resolves once it has (or after 4 s). */
   function clearServerSession() {
-    try {
-      fetch(API_BASE + '/users/logout', {
-        method: 'POST',
-        credentials: 'include',
-        headers: authHeaders()
-      }).catch(function () {});
-    } catch (e) {}
+    var request = fetch(API_BASE + '/users/logout', {
+      method: 'POST',
+      credentials: 'include',
+      keepalive: true,
+      headers: authHeaders()
+    }).catch(function () {});
+    return Promise.race([request, new Promise(function (r) { setTimeout(r, 4000); })]);
   }
 
+  var loggingOut = false;
   function logoutUser() {
+    if (loggingOut) return;
+    loggingOut = true;
     if (window.StrongmanPush && typeof window.StrongmanPush.unsubscribe === 'function') {
       window.StrongmanPush.unsubscribe().catch(function () {});
     }
-    setCurrentUser(null);
-    window.location.replace(window.SITES.www + '/login');
+    var cleared = setCurrentUser(null);
+    var leave = function () { window.location.replace(window.SITES.www + '/login'); };
+    cleared.then(leave, leave);
   }
 
   function setCurrentUser(user, opts) {
     opts = opts || {};
+    var cleared = Promise.resolve();
+    user = withoutToken(user);
     if (user) {
-      try {
-        var prev = getCurrentUser();
-        if (prev && prev.token && !user.token && prev.id === user.id) {
-          user = Object.assign({}, user, { token: prev.token });
-        }
-      } catch (e) {}
       if (IS_APP) localStorage.setItem(USER_KEY, JSON.stringify(user));
       writeSessionCookie(user);
       if (user.id) ensureJoinPlatformBadge(user.id);
     } else {
       localStorage.removeItem(USER_KEY);
       clearSessionCookie();
-      clearServerSession();
+      // Signed out on every site at once; the API then drops the token cookie.
+      window.SITES.writeCookie(SIGNED_IN_COOKIE, '', 0);
+      cleared = clearServerSession();
     }
     if (window.UserAvatar && typeof window.UserAvatar.syncAll === 'function') {
       window.UserAvatar.syncAll();
@@ -187,6 +241,7 @@
         window.dispatchEvent(new CustomEvent('strongman:user-updated'));
       } catch (eUserEvt) {}
     }
+    return cleared;
   }
 
   var profileRefreshInflight = null;
@@ -194,7 +249,6 @@
   function mergeServerUser(local, server) {
     if (!local || !server) return server || local;
     var merged = Object.assign({}, local, server);
-    if (local.token) merged.token = local.token;
     if (local.lastSeenVersion && !server.lastSeenVersion) {
       merged.lastSeenVersion = local.lastSeenVersion;
     }
@@ -240,15 +294,9 @@
     return profileRefreshInflight;
   }
 
+  /** No Authorization header: the HttpOnly cookie carries the session. */
   function authHeaders() {
-    var h = { 'Content-Type': 'application/json' };
-    try {
-      var u = getCurrentUser();
-      if (u && u.token) {
-        h.Authorization = 'Bearer ' + u.token;
-      }
-    } catch (e) {}
-    return h;
+    return { 'Content-Type': 'application/json' };
   }
 
   function fetchOpts(method, body) {
@@ -263,25 +311,33 @@
     return opts;
   }
 
+  /** In the app, a 401 means the session cookie expired or was revoked: sign out everywhere. */
+  function send(path, opts) {
+    return fetch(API_BASE + path, opts).then(function (res) {
+      if (res.status === 401 && IS_APP && isLoggedIn()) logoutUser();
+      return res;
+    });
+  }
+
   function apiGet(path) {
-    return fetch(API_BASE + path, fetchOpts('GET'));
+    return send(path, fetchOpts('GET'));
   }
 
   function apiPost(path, body) {
-    return fetch(API_BASE + path, fetchOpts('POST', body));
+    return send(path, fetchOpts('POST', body));
   }
 
   function apiPut(path, body) {
-    return fetch(API_BASE + path, fetchOpts('PUT', body));
+    return send(path, fetchOpts('PUT', body));
   }
 
   function apiDelete(path) {
-    return fetch(API_BASE + path, fetchOpts('DELETE'));
+    return send(path, fetchOpts('DELETE'));
   }
 
   function isLoggedIn() {
     var u = getCurrentUser();
-    return !!(u && u.id && u.token);
+    return !!(u && u.id != null);
   }
 
   function needsProfileInit(user) {
@@ -314,6 +370,7 @@
   window.refreshCurrentUserFromServer = refreshCurrentUserFromServer;
 
   migrateOldSession();
-  // Opening the app keeps the shared cookie fresh.
+  // Opening the app keeps the shared cookies fresh.
   if (IS_APP) writeSessionCookie(getCurrentUser());
+  renewSession();
 })();

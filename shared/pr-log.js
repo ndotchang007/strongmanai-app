@@ -23,7 +23,7 @@
   function canSync() {
     try {
       var u = window.getCurrentUser && window.getCurrentUser();
-      return !!(u && u.id != null && u.token && window.apiGet && window.apiPost);
+      return !!(u && u.id != null && window.isLoggedIn && window.isLoggedIn() && window.apiGet && window.apiPost);
     } catch (e) {
       return false;
     }
