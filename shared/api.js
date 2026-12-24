@@ -291,9 +291,12 @@
     return true;
   }
 
-  /** After signing in, people always land in the app. nextPath must start with "/". */
-  function resolvePostAuthPath(user, nextPath) {
-    return window.SITES.app + (nextPath || '/');
+  /**
+   * After signing in, people always land on the app's home address. Nothing about the
+   * account goes in the URL: the app reads the session from the shared cookie.
+   */
+  function resolvePostAuthPath() {
+    return window.SITES.app + '/';
   }
 
   window.API_BASE = API_BASE;
