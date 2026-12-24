@@ -2731,7 +2731,7 @@
       ? `<p class="group-label">${label}</p><div class="group">${items.map(row).join('')}</div>` : '';
     const skip = totalLogged() ? '' : '<button class="text-btn pick-skip" type="button" data-sheet="sheet-skip" data-detent="large">Skip today’s workout</button>';
     $('#wo-pick-list').innerHTML = q
-      ? `${group('Results', names)}${hint}` || `<p class="pick-empty">No exercises match “${raw}” with your equipment</p>`
+      ? `${group('Results', names)}${hint}` || `<p class="pick-empty">No exercises match “${esc(raw)}” with your equipment</p>`
       : `${group('Recommended', list)}${group(`All ${wo.day}`, allFor(wo.day))}${skip}`;
     updateFinish();
   }
