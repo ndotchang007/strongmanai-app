@@ -9,44 +9,7 @@
  * Someone counts as signed in only while the marker is there and matches the profile.
  */
 (function () {
-  var PRODUCTION_API_BASE = 'https://api.strongmanai.com/api/v1';
-  var LOCAL_API_BASE = 'http://127.0.0.1:8080/api/v1';
-
-  function trimSlash(s) {
-    return String(s || '').replace(/\/+$/, '');
-  }
-
-  function isLocalDev() {
-    try {
-      if (window.location.protocol === 'file:') return true;
-      var host = (window.location.hostname || '').toLowerCase();
-      return host === 'localhost' || host === '127.0.0.1';
-    } catch (e) {
-      return false;
-    }
-  }
-
-  function resolveApiBase() {
-    // 1) Optional override: localStorage.strongman_api_base
-    try {
-      var ls = localStorage.getItem('strongman_api_base');
-      if (ls && ls.trim()) return trimSlash(ls.trim());
-    } catch (e) {}
-    // 2) Localhost / file:// → always local API (ignore production meta tags)
-    if (isLocalDev()) return LOCAL_API_BASE;
-    // 3) Page meta (static hosting / private builds)
-    try {
-      var meta = document.querySelector('meta[name="strongman-api-base"]');
-      if (meta) {
-        var c = (meta.getAttribute('content') || '').trim();
-        if (c) return trimSlash(c);
-      }
-    } catch (e) {}
-    // 4) Default production API
-    return PRODUCTION_API_BASE;
-  }
-
-  var API_BASE = resolveApiBase();
+  var API_BASE = 'https://api.strongmanai.com/api/v1';
   var USER_KEY = 'strongmanai_user';
   var SESSION_COOKIE = 'strongmanai_shared_session';
   /** Set and cleared by the API; holds only the user id. */

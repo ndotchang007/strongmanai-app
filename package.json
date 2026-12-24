@@ -1,8 +1,0 @@
-{
-  "name": "strongmanai-app",
-  "private": true,
-  "type": "module",
-  "scripts": {
-    "start": "PORT=3002 node dev-server.mjs"
-  }
-}
